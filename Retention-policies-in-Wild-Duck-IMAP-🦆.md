@@ -30,13 +30,13 @@ db.mailboxes.updateOne({
 
 ### How does it work?
 
-All Wild Duck instances (this means processes) periodically try to get a [lock](https://www.npmjs.com/package/redfour) for cleaning up expired messages. If lock is acquired then this process starts cleaning up messages by creating a cursor to list all messages that have retention time set older than current time. This cursor is then used to delete expired messages one by one.
+All Wild Duck instances (this means processes) periodically try to get a [lock](https://www.npmjs.com/package/redfour) for cleaning up expired messages. If a lock is acquired then this instance starts cleanup process by creating a cursor to list all messages that have retention time set older than current time. This cursor is then used to delete expired messages one by one. This also means that a message might be available a bit longer than retention time, it is not deleted exactly the time retention time kicks in but sometime later (in most cases within a minute).
 
 A lot of things happen when a message is deleted:
 
-  * the message entry is removed from messages collection
+  * the message entry is removed from the messages collection
   * IMAP clients are notified about the expunged message
   * Quota usage counter is updated in users collection
-  * Reference counters for linked attachments are updated (attachments in Wild Duck are de-duplicated which means that only the first copy of an identical attachment is stored in database)
+  * Reference counters for linked attachments are decremented (attachments in Wild Duck are de-duplicated which means that only the first copy of an identical attachment is stored in database)
 
-A separate process finds all attachments that have zero references and deletes these.
+A separate process then finds all attachments that have zero references and deletes these.

@@ -1,3 +1,5 @@
+> Same features are implemented for Wild Duck by [zonemta-wildduck](https://github.com/wildduck-email/zonemta-wildduck) plugin
+
 If a message is sent through Gmail MSA the following happens:
 
 1. If similar message(*) exists in Sent Mail folder, then nothing is done

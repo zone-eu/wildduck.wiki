@@ -1,0 +1,1 @@
+© 2015-2017 Andris Reinman. Wild Duck IMAP Server [wildduck.email](http://wildduck.email)

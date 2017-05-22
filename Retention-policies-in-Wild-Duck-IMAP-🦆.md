@@ -1,4 +1,6 @@
-All Spam and Trash folders have a maximum retention time set to 30 days, other folders do not have retention time set by default. You can set the retention time when creating users via HTTP API using the `retention` property. It is a numeric field that if set, causes all mailboxes of the user to have a retention time of the value in milliseconds. 
+All Spam and Trash folders have a maximum retention time set to 30 days, other folders do not have retention time set by default.You can set the retention time when creating users via HTTP API using the `retention` property. It is a numeric field that if set, causes all mailboxes of the user to have a retention time of the value in milliseconds. 
+
+Once retention time is reached, the message is deleted from database and attachment references are decremented.
 
 > Spam and Trash folders can not have longer than 30 days of retention, so if you use a larger value it is capped at 30 days
 
@@ -25,3 +27,16 @@ db.mailboxes.updateOne({
 ```
 
 > Updating retention policy for a mailbox directly in database does not change retention time for existing messages, it only applies to new messages.
+
+### How does it work?
+
+All Wild Duck instances (this means processes) periodically try to get a [lock](https://www.npmjs.com/package/redfour) for cleaning up expired messages. If lock is acquired then this process starts cleaning up messages by creating a cursor to list all messages that have retention time set older than current time. This cursor is then used to delete expired messages one by one.
+
+A lot of things happen when a message is deleted:
+
+  * the message entry is removed from messages collection
+  * IMAP clients are notified about the expunged message
+  * Quota usage counter is updated in users collection
+  * Reference counters for linked attachments are updated (attachments in Wild Duck are de-duplicated which means that only the first copy of an identical attachment is stored in database)
+
+A separate process finds all attachments that have zero references and deletes these.

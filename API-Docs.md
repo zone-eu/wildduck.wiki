@@ -360,3 +360,7 @@ First entry in the event stream indicates that a message with id `596e0703f0bdd5
 Be aware though that this connection needs to be properly closed if you do not want to end up with memory leaks.
 
 You can see a demo of catching user events when navigating to http://localhost:8080/public/ (assuming localhost:8080 is your API host).
+
+**Demo video for HTTP push**
+
+[![Stream Push Demo](https://img.youtube.com/vi/KFoO8x0mEpw/0.jpg)](https://www.youtube.com/watch?v=KFoO8x0mEpw)

@@ -2,6 +2,7 @@
 
 Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
 
+- [Info](#info)
   * [Responses](#responses)
   * [Paging](#paging)
 - [Users](#users)
@@ -45,6 +46,11 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [GET /users/{user}/updates](#get--users--user--updates)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+## Info
 
 ### Responses
 

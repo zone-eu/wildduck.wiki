@@ -16,13 +16,68 @@ All failed responses look like the following:
 
 ```json
 {
-    "error": "Some error message"
+  "error": "Some error message"
+}
+```
+
+### Paging
+
+For paging lists longer than allowed limit, Wild Duck API returns URLs for `next` and `previous` pages. When paging do not change these URLs yourself. If query arguments are changed then the results might be unreliable.
+
+```json
+{
+  "page": 10,
+  "results": ["a list of results"],
+  "prev": "/an/url/to/previous/page?arg1=123&arg2=345",
+  "next": "/an/url/to/next/page?arg1=123&arg2=345"
 }
 ```
 
 ## Users
 
 User accounts
+
+### List existing users
+
+#### GET /users
+
+Returns data about existing users
+
+**Parameters**
+
+- **query** is an optional string to filter username (partial match), by default all users are listed
+- **limit** is an optional number to limit listing length, defaults to 20
+
+**Example**
+
+```
+curl "http://localhost:8080/users?query=testuser01"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "query": "testuser01",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
+    {
+      "id": "5970860fcdb513ce633407a1",
+      "username": "testuser01",
+      "address": "testuser01@example.com",
+      "quota": {
+        "allowed": 1073741824,
+        "used": 0
+      },
+      "disabled": false
+    }
+  ]
+}
+```
 
 ### Get one user
 
@@ -37,7 +92,7 @@ Returns data about a specific user
 **Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6"
+curl "http://localhost:8080/users/5970860fcdb513ce633407a1"
 ```
 
 Response for a successful operation:
@@ -45,26 +100,28 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "id": "59467f27535f8f0f067ba8e6",
-  "username": "testuser",
-  "address": "testuser@example.com",
+  "id": "5970860fcdb513ce633407a1",
+  "username": "testuser01",
+  "address": "testuser01@host29.guest.zone.eu",
   "retention": false,
   "limits": {
     "quota": {
-      "allowed": 1024,
-      "used": 128
+      "allowed": 1073741824,
+      "used": 0
     },
     "recipients": {
-      "allowed": 1024,
-      "used": 15,
+      "allowed": 2000,
+      "used": 0,
       "ttl": false
     },
     "forwards": {
       "allowed": 2000,
-      "used": 8,
+      "used": 0,
       "ttl": false
     }
-  }
+  },
+  "activated": true,
+  "disabled": false
 }
 ```
 
@@ -102,7 +159,7 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "id": "59467f27535f8f0f067ba8e6"
+  "id": "59708695cdb513ce63340801"
 }
 ```
 
@@ -144,7 +201,44 @@ Response for a successful operation:
 
 ## UserAddresses
 
-Manage email addresses and aliases for an user.
+Manage email addresses
+
+### List existing addresses
+
+#### GET /addresses
+
+Returns data about existing addresses. Use this endpoint if you want to find an address but do not know to which user it belongs to.
+
+**Parameters**
+
+- **query** is an optional string to filter addresses (partial match), by default all addresses are listed
+- **limit** is an optional number to limit listing length, defaults to 20
+
+**Example**
+
+```
+curl "http://localhost:8080/addresses?query=testuser01"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "query": "testuser01",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
+    {
+      "id": "5970860fcdb513ce633407a8",
+      "address": "testuser01@example.com",
+      "user": "5970860fcdb513ce633407a1"
+    }
+  ]
+}
+```
 
 ### List addresses
 

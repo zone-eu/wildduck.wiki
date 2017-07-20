@@ -390,6 +390,184 @@ Response for a successful operation:
 }
 ```
 
+## UserMailboxes
+
+Manage user mailboxes
+
+### List existing mailboxes
+
+#### GET /user/{user}/mailboxes
+
+Lists existing mailboxes for an user
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **counters** is an optional GET argument to include counters (total messages, unseen messages) in listing results
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "mailboxes": [
+    {
+      "id": "597089f1b3378cd394611284",
+      "name": "INBOX",
+      "path": "INBOX",
+      "specialUse": null,
+      "modifyIndex": 71,
+      "subscribed": true
+    },
+    {
+      "id": "597089f1b3378cd394611289",
+      "name": "Archive",
+      "path": "Archive",
+      "specialUse": "\\Archive",
+      "modifyIndex": 0,
+      "subscribed": true
+    },
+    {
+      "id": "597089f1b3378cd394611287",
+      "name": "Drafts",
+      "path": "Drafts",
+      "specialUse": "\\Drafts",
+      "modifyIndex": 0,
+      "subscribed": true
+    }
+  ]
+}
+```
+
+### Get one mailbox
+
+#### GET /users/{user}/mailboxes/{mailbox}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/597089f1b3378cd394611284"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "597089f1b3378cd394611284",
+  "name": "INBOX",
+  "path": "INBOX",
+  "specialUse": null,
+  "modifyIndex": 71,
+  "subscribed": true,
+  "total": 33,
+  "unseen": 8
+}
+```
+
+### Add a new mailbox
+
+#### POST /users/{user}/mailboxes
+
+Creates a new mailbox for an existing user account, returns the ID upon success.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **path** (required) is the mailbox path with slashes as folder separators. Parent folder does not have to exist. Using unicode characters is allowed.
+- **retention** optional retention time in milliseconds that applies to messages in that mailbox
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes" -H 'content-type: application/json' -d '{
+  "path": "My New mailbox"
+}'
+```
+
+or as a subfolder
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes" -H 'content-type: application/json' -d '{
+  "path": "Some parent/Subfolder/My New mailbox"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "596c9dd31b201716e764efc2"
+}
+```
+
+### Update mailbox details
+
+#### PUT /users/{user}/mailboxes/{mailbox}
+
+Updates the properties of a mailbox.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **path** is the optional new mailbox path if you want to rename the mailbox. INBOX can not be renamed.
+- **retention** is the optional new retention time. Changing retention time applies only to new messages. Existing messages expire once the original retention time is reached
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2" -H 'content-type: application/json' -d '{
+  "path": "New Mailbox Name"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+### Delete a mailbox
+
+#### DELETE /users/{user}/mailboxes/{mailbox}
+
+Deletes a mailbox. Only user made mailboxes can be deleted. Special mailboxes (INBOX, Trash etc) can not be deleted.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
 ## UserQuota
 
 ### Recalculate user quota

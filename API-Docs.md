@@ -2,6 +2,51 @@
 
 > **NB!** The HTTP API is being re-designed
 
+- [HTTP API](#http-api)
+    + [Responses](#responses)
+    + [Paging](#paging)
+  * [Users](#users)
+    + [List existing users](#list-existing-users)
+      - [GET /users](#get--users)
+    + [Get one user](#get-one-user)
+      - [GET /users/{user}](#get--users--user-)
+    + [Add a new user](#add-a-new-user)
+      - [POST /users](#post--users)
+    + [Update user details](#update-user-details)
+      - [PUT /users/{user}](#put--users--user-)
+  * [UserAddresses](#useraddresses)
+    + [List existing addresses](#list-existing-addresses)
+      - [GET /addresses](#get--addresses)
+    + [List addresses](#list-addresses)
+      - [GET /users/{user}/addresses](#get--users--user--addresses)
+    + [Get one address](#get-one-address)
+      - [GET /users/{user}/addresses/{address}](#get--users--user--addresses--address-)
+    + [Add a new address](#add-a-new-address)
+      - [POST /users/{user}/addresses](#post--users--user--addresses)
+    + [Update address details](#update-address-details)
+      - [PUT /users/{user}/addresses/{address}](#put--users--user--addresses--address-)
+    + [Delete an alias address](#delete-an-alias-address)
+      - [DELETE /users/{user}/addresses/{address}](#delete--users--user--addresses--address-)
+  * [UserMailboxes](#usermailboxes)
+    + [List existing mailboxes](#list-existing-mailboxes)
+      - [GET /user/{user}/mailboxes](#get--user--user--mailboxes)
+    + [Get one mailbox](#get-one-mailbox)
+      - [GET /users/{user}/mailboxes/{mailbox}](#get--users--user--mailboxes--mailbox-)
+    + [Add a new mailbox](#add-a-new-mailbox)
+      - [POST /users/{user}/mailboxes](#post--users--user--mailboxes)
+    + [Update mailbox details](#update-mailbox-details)
+      - [PUT /users/{user}/mailboxes/{mailbox}](#put--users--user--mailboxes--mailbox-)
+    + [Delete a mailbox](#delete-a-mailbox)
+      - [DELETE /users/{user}/mailboxes/{mailbox}](#delete--users--user--mailboxes--mailbox-)
+  * [UserQuota](#userquota)
+    + [Recalculate user quota](#recalculate-user-quota)
+      - [POST /users/{user}/quota/reset](#post--users--user--quota-reset)
+  * [UserUpdates](#userupdates)
+    + [Stream update events](#stream-update-events)
+      - [GET /users/{user}/updates](#get--users--user--updates)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
 
 TODO:

@@ -2,11 +2,11 @@
 
 Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
 
-- [Info](#info)
+- [API Usage Info](#api-usage-info)
   * [Responses](#responses)
   * [Paging](#paging)
 - [Users](#users)
-  * [List existing users](#list-existing-users)
+  * [Search and list users](#search-and-list-users)
     + [GET /users](#get--users)
   * [Get one user](#get-one-user)
     + [GET /users/{user}](#get--users--user-)
@@ -15,7 +15,7 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
   * [Update user details](#update-user-details)
     + [PUT /users/{user}](#put--users--user-)
 - [UserAddresses](#useraddresses)
-  * [Search addresses](#search-addresses)
+  * [Search and list addresses](#search-and-list-addresses)
     + [GET /addresses](#get--addresses)
   * [List user addresses](#list-user-addresses)
     + [GET /users/{user}/addresses](#get--users--user--addresses)
@@ -47,7 +47,7 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-## Info
+## API Usage Info
 
 ### Responses
 
@@ -87,7 +87,7 @@ For paging lists longer than allowed limit, Wild Duck API returns URLs for `next
 
 User accounts
 
-### List existing users
+### Search and list users
 
 #### GET /users
 
@@ -253,7 +253,7 @@ Response for a successful operation:
 
 Manage email addresses
 
-### Search addresses
+### Search and list addresses
 
 #### GET /addresses
 

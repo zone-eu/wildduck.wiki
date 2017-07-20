@@ -51,6 +51,15 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
 
 ### Responses
 
+All successful responses look like the following:
+
+```
+{
+  "success": true,
+  other response specific fields
+}
+```
+
 All failed responses look like the following:
 
 ```json
@@ -65,7 +74,9 @@ For paging lists longer than allowed limit, Wild Duck API returns URLs for `next
 
 ```json
 {
-  "page": 10,
+  "success": true,
+  "total": 200,
+  "page": 2,
   "results": ["a list of results"],
   "prev": "/an/url/to/previous/page?arg1=123&arg2=345",
   "next": "/an/url/to/next/page?arg1=123&arg2=345"

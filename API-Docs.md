@@ -403,7 +403,7 @@ Lists existing mailboxes for an user
 **Parameters**
 
 - **user** (required) is the ID of the user
-- **counters** is an optional GET argument to include counters (total messages, unseen messages) in listing results
+- **counters** is an optional GET argument to include counters (total messages, unseen messages) in listing results. Not recommended if you have a large list as checking every counter can be expensive operation.
 
 **Example**
 

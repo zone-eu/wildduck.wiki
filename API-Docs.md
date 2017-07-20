@@ -2,6 +2,8 @@
 
 > **NB!** The HTTP API is being re-designed
 
+Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
+
 - [HTTP API](#http-api)
     + [Responses](#responses)
     + [Paging](#paging)
@@ -15,9 +17,9 @@
     + [Update user details](#update-user-details)
       - [PUT /users/{user}](#put--users--user-)
   * [UserAddresses](#useraddresses)
-    + [List existing addresses](#list-existing-addresses)
+    + [Search addresses](#search-addresses)
       - [GET /addresses](#get--addresses)
-    + [List addresses](#list-addresses)
+    + [List user addresses](#list-user-addresses)
       - [GET /users/{user}/addresses](#get--users--user--addresses)
     + [Get one address](#get-one-address)
       - [GET /users/{user}/addresses/{address}](#get--users--user--addresses--address-)
@@ -46,14 +48,6 @@
       - [GET /users/{user}/updates](#get--users--user--updates)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
-Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
-
-TODO:
-
-1. Expose counters (seen/unseen messages, message count in mailbox etc.)
-2. Search/list messages
-3. Expose journal updates through WebSocket or similar
 
 ### Responses
 
@@ -248,7 +242,7 @@ Response for a successful operation:
 
 Manage email addresses
 
-### List existing addresses
+### Search addresses
 
 #### GET /addresses
 
@@ -285,7 +279,7 @@ Response for a successful operation:
 }
 ```
 
-### List addresses
+### List user addresses
 
 #### GET /users/{user}/addresses
 
@@ -485,6 +479,52 @@ Response for a successful operation:
       "specialUse": "\\Drafts",
       "modifyIndex": 0,
       "subscribed": true
+    }
+  ]
+}
+```
+
+List mailboxes with counters
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes?counters=true"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "mailboxes": [
+    {
+      "id": "597089f1b3378cd394611284",
+      "name": "INBOX",
+      "path": "INBOX",
+      "specialUse": null,
+      "modifyIndex": 71,
+      "subscribed": true,
+      "total": 33,
+      "unseen": 8
+    },
+    {
+      "id": "597089f1b3378cd394611289",
+      "name": "Archive",
+      "path": "Archive",
+      "specialUse": "\\Archive",
+      "modifyIndex": 0,
+      "subscribed": true,
+      "total": 0,
+      "unseen": 0
+    },
+    {
+      "id": "597089f1b3378cd394611287",
+      "name": "Drafts",
+      "path": "Drafts",
+      "specialUse": "\\Drafts",
+      "modifyIndex": 0,
+      "subscribed": true,
+      "total": 0,
+      "unseen": 0
     }
   ]
 }

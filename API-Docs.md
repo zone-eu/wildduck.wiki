@@ -102,7 +102,7 @@ Response for a successful operation:
   "success": true,
   "id": "5970860fcdb513ce633407a1",
   "username": "testuser01",
-  "address": "testuser01@host29.guest.zone.eu",
+  "address": "testuser01@example.com",
   "retention": false,
   "limits": {
     "quota": {

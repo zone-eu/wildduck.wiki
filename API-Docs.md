@@ -1,5 +1,3 @@
-> **NB!** The HTTP API is being re-designed
-
 Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
 
 - [API Usage Info](#api-usage-info)
@@ -14,7 +12,7 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [POST /users](#post--users)
   * [Update user details](#update-user-details)
     + [PUT /users/{user}](#put--users--user-)
-- [UserAddresses](#useraddresses)
+- [Addresses](#addresses)
   * [Search and list addresses](#search-and-list-addresses)
     + [GET /addresses](#get--addresses)
   * [List user addresses](#list-user-addresses)
@@ -27,7 +25,7 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [PUT /users/{user}/addresses/{address}](#put--users--user--addresses--address-)
   * [Delete an alias address](#delete-an-alias-address)
     + [DELETE /users/{user}/addresses/{address}](#delete--users--user--addresses--address-)
-- [UserMailboxes](#usermailboxes)
+- [Mailboxes](#mailboxes)
   * [List existing mailboxes](#list-existing-mailboxes)
     + [GET /user/{user}/mailboxes](#get--user--user--mailboxes)
   * [Get one mailbox](#get-one-mailbox)
@@ -38,10 +36,21 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [PUT /users/{user}/mailboxes/{mailbox}](#put--users--user--mailboxes--mailbox-)
   * [Delete a mailbox](#delete-a-mailbox)
     + [DELETE /users/{user}/mailboxes/{mailbox}](#delete--users--user--mailboxes--mailbox-)
-- [UserQuota](#userquota)
+- [Messages](#messages)
+  * [List existing messages](#list-existing-messages)
+    + [GET /user/{user}/mailboxes/{mailbox}/messages](#get--user--user--mailboxes--mailbox--messages)
+  * [Search for messages](#search-for-messages)
+    + [GET /user/{user}/search](#get--user--user--search)
+  * [Get message details](#get-message-details)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get--users--user--mailboxes--mailbox--messages--message-)
+  * [Update message details](#update-message-details)
+    + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message-)
+  * [Delete a message](#delete-a-message)
+    + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message-)
+- [Quota](#quota)
   * [Recalculate user quota](#recalculate-user-quota)
     + [POST /users/{user}/quota/reset](#post--users--user--quota-reset)
-- [UserUpdates](#userupdates)
+- [Updates](#updates)
   * [Stream update events](#stream-update-events)
     + [GET /users/{user}/updates](#get--users--user--updates)
 
@@ -249,7 +258,7 @@ Response for a successful operation:
 }
 ```
 
-## UserAddresses
+## Addresses
 
 Manage email addresses
 
@@ -440,7 +449,7 @@ Response for a successful operation:
 }
 ```
 
-## UserMailboxes
+## Mailboxes
 
 Manage user mailboxes
 
@@ -664,7 +673,220 @@ Response for a successful operation:
 }
 ```
 
-## UserQuota
+## Messages
+
+Manage messages in a mailbox
+
+### List existing messages
+
+#### GET /user/{user}/mailboxes/{mailbox}/messages
+
+Lists existing messages in a mailbox
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **order** optional message ordering, either "asc" or "desc". Defaults to "desc" (newer first)
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "specialUse": null,
+  "results": [
+    {
+      "id": "5971da5754cfdc7f0983b8c0:444",
+      "mailbox": "59467f27535f8f0f067ba8e6",
+      "thread": "5971da7754cfdc7f0983bbde",
+      "from": {
+        "address": "sender@example.com",
+        "name": "Sender Name"
+      },
+      "subject": "Subject line",
+      "date": "2011-11-02T19:19:08.000Z",
+      "intro": "Beginning text in the message…",
+      "attachments": false,
+      "seen": true,
+      "deleted": false,
+      "flagged": false,
+      "draft": false
+    }
+  ]
+}
+```
+
+### Search for messages
+
+#### GET /user/{user}/search
+
+Search user messages. This is a account wide search function that searches from every folder except Trash and Junk.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **query** query string to search for
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/search?query=myname"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "query": "myname",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
+    {
+      "id": "5971da5754cfdc7f0983b8c0:444",
+      "mailbox": "59467f27535f8f0f067ba8e6",
+      "thread": "5971da7754cfdc7f0983bbde",
+      "from": {
+        "address": "sender@example.com",
+        "name": "Sender Name"
+      },
+      "subject": "Subject line",
+      "date": "2011-11-02T19:19:08.000Z",
+      "intro": "Beginning text in the message…",
+      "attachments": false,
+      "seen": true,
+      "deleted": false,
+      "flagged": false,
+      "draft": false
+    }
+  ]
+}
+```
+
+The search uses MongoDB fulltext index, see [MongoDB docs](https://docs.mongodb.com/manual/reference/operator/query/text/#search-field) for explanation how to use it.
+
+### Get message details
+
+#### GET /users/{user}/mailboxes/{mailbox}/messages/{message}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "5971da5754cfdc7f0983b8c0:444",
+  "from": {
+  "address": "sender@example.com",
+      "name": "Sender Name"
+  },
+  "to": [
+    {
+      "address": "testuser@example.com",
+      "name": "Test User"
+    }
+  ],
+  "subject": "Subject line",
+  "messageId": "<FA472D2A-092E-44BC-9D38-AFACE48AB98E@example.com>",
+  "date": "2011-11-02T19:19:08.000Z",
+  "seen": true,
+  "deleted": false,
+  "flagged": false,
+  "draft": false,
+  "html": [
+    "Notice that the HTML content is an array of HTML strings"
+  ],
+  "attachments": []
+}
+```
+
+### Update message details
+
+#### PUT /users/{user}/mailboxes/{mailbox}/messages/{message}
+
+Updates the properties of a message or move the message to another mailbox.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+- **newMailbox** is the ID of the destination mailbox if you want to move the message
+- **seen** is a boolean to mark message as seen or unseen
+- **flagged** is a boolean to mark message as flagged or not
+- **draft** is a boolean to mark message as a draft or not
+- **deleted** is a boolean to mark message as deleted or not. This value is used by IMAP clients to indicate that a message should be deleted in the future
+- **expires** is either a date/timestamp to autodelete the message at given time or `false` if you want to clear the expiration date. Message is not deleted exactly on the expire time, it is only marked to be deleted and it is removed after the garbage collector process steps in.
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444" -H 'content-type: application/json' -d '{
+  "seen": true
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+### Delete a message
+
+#### DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}
+
+Deletes a message from mailbox. This deletes the message entirely, in most cases consider the message to the Trash folder instead.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/mailboxes/5971da1754cfdc7f0983b2ed/messages/5971da5754cfdc7f0983b8c0:444"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+## Quota
 
 ### Recalculate user quota
 
@@ -693,7 +915,7 @@ Response for a successful operation:
 
 Be aware though that this method is not atomic and should be done only if quota counters are way off.
 
-## UserUpdates
+## Updates
 
 Get user related events as an Event Source stream
 

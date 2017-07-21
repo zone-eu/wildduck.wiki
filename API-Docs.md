@@ -28,7 +28,7 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
 - [Messages](#messages)
   * [List existing messages](#list-existing-messages)
     + [GET /user/{user}/mailboxes/{mailbox}/messages](#get--user--user--mailboxes--mailbox--messages)
-  * [List existing messages](#list-existing-messages-1)
+  * [Search for messages](#search-for-messages)
     + [GET /user/{user}/search](#get--user--user--search)
   * [Get message details](#get-message-details)
     + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get--users--user--mailboxes--mailbox--messages--message-)
@@ -492,11 +492,11 @@ Response for a successful operation:
 }
 ```
 
-### List existing messages
+### Search for messages
 
 #### GET /user/{user}/search
 
-Search user messages. This search function searches from every folder except Trash and Junk.
+Search user messages. This is a account wide search function that searches from every folder except Trash and Junk.
 
 **Parameters**
 

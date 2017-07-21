@@ -1,5 +1,3 @@
-> **NB!** The HTTP API is being re-designed
-
 Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
 
 - [API Usage Info](#api-usage-info)
@@ -14,7 +12,7 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [POST /users](#post--users)
   * [Update user details](#update-user-details)
     + [PUT /users/{user}](#put--users--user-)
-- [UserAddresses](#useraddresses)
+- [Addresses](#addresses)
   * [Search and list addresses](#search-and-list-addresses)
     + [GET /addresses](#get--addresses)
   * [List user addresses](#list-user-addresses)
@@ -27,21 +25,21 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [PUT /users/{user}/addresses/{address}](#put--users--user--addresses--address-)
   * [Delete an alias address](#delete-an-alias-address)
     + [DELETE /users/{user}/addresses/{address}](#delete--users--user--addresses--address-)
-- [UserMailboxes](#usermailboxes)
-  * [List existing mailboxes](#list-existing-mailboxes)
-    + [GET /user/{user}/mailboxes](#get--user--user--mailboxes)
-  * [Get one mailbox](#get-one-mailbox)
-    + [GET /users/{user}/mailboxes/{mailbox}](#get--users--user--mailboxes--mailbox-)
-  * [Add a new mailbox](#add-a-new-mailbox)
-    + [POST /users/{user}/mailboxes](#post--users--user--mailboxes)
-  * [Update mailbox details](#update-mailbox-details)
-    + [PUT /users/{user}/mailboxes/{mailbox}](#put--users--user--mailboxes--mailbox-)
-  * [Delete a mailbox](#delete-a-mailbox)
-    + [DELETE /users/{user}/mailboxes/{mailbox}](#delete--users--user--mailboxes--mailbox-)
-- [UserQuota](#userquota)
+- [Messages](#messages)
+  * [List existing messages](#list-existing-messages)
+    + [GET /user/{user}/mailboxes/{mailbox}/messages](#get--user--user--mailboxes--mailbox--messages)
+  * [List existing messages](#list-existing-messages-1)
+    + [GET /user/{user}/search](#get--user--user--search)
+  * [Get message details](#get-message-details)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get--users--user--mailboxes--mailbox--messages--message-)
+  * [Update message details](#update-message-details)
+    + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message-)
+  * [Delete a message](#delete-a-message)
+    + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message-)
+- [Quota](#quota)
   * [Recalculate user quota](#recalculate-user-quota)
     + [POST /users/{user}/quota/reset](#post--users--user--quota-reset)
-- [UserUpdates](#userupdates)
+- [Updates](#updates)
   * [Stream update events](#stream-update-events)
     + [GET /users/{user}/updates](#get--users--user--updates)
 
@@ -249,7 +247,7 @@ Response for a successful operation:
 }
 ```
 
-## UserAddresses
+## Addresses
 
 Manage email addresses
 
@@ -440,25 +438,26 @@ Response for a successful operation:
 }
 ```
 
-## UserMailboxes
+## Messages
 
-Manage user mailboxes
+Manage messages in a mailbox
 
-### List existing mailboxes
+### List existing messages
 
-#### GET /user/{user}/mailboxes
+#### GET /user/{user}/mailboxes/{mailbox}/messages
 
-Lists existing mailboxes for an user
+Lists existing messages in a mailbox
 
 **Parameters**
 
 - **user** (required) is the ID of the user
-- **counters** is an optional GET argument to include counters (total messages, unseen messages) in listing results. Not recommended if you have a large list as checking every counter can be expensive operation.
+- **mailbox** (required) is the ID of the mailbox
+- **order** optional message ordering, either "asc" or "desc". Defaults to "desc" (newer first)
 
 **Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes"
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages"
 ```
 
 Response for a successful operation:
@@ -466,39 +465,49 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "mailboxes": [
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "specialUse": null,
+  "results": [
     {
-      "id": "597089f1b3378cd394611284",
-      "name": "INBOX",
-      "path": "INBOX",
-      "specialUse": null,
-      "modifyIndex": 71,
-      "subscribed": true
-    },
-    {
-      "id": "597089f1b3378cd394611289",
-      "name": "Archive",
-      "path": "Archive",
-      "specialUse": "\\Archive",
-      "modifyIndex": 0,
-      "subscribed": true
-    },
-    {
-      "id": "597089f1b3378cd394611287",
-      "name": "Drafts",
-      "path": "Drafts",
-      "specialUse": "\\Drafts",
-      "modifyIndex": 0,
-      "subscribed": true
+      "id": "5971da5754cfdc7f0983b8c0:444",
+      "mailbox": "59467f27535f8f0f067ba8e6",
+      "thread": "5971da7754cfdc7f0983bbde",
+      "from": {
+        "address": "sender@example.com",
+        "name": "Sender Name"
+      },
+      "subject": "Subject line",
+      "date": "2011-11-02T19:19:08.000Z",
+      "intro": "Beginning text in the message…",
+      "attachments": false,
+      "seen": true,
+      "deleted": false,
+      "flagged": false,
+      "draft": false
     }
   ]
 }
 ```
 
-List mailboxes with counters
+### List existing messages
+
+#### GET /user/{user}/search
+
+Search user messages. This search function searches from every folder except Trash and Junk.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **query** query string to search for
+
+**Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes?counters=true"
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/search?query=myname"
 ```
 
 Response for a successful operation:
@@ -506,44 +515,38 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "mailboxes": [
+  "query": "myname",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
     {
-      "id": "597089f1b3378cd394611284",
-      "name": "INBOX",
-      "path": "INBOX",
-      "specialUse": null,
-      "modifyIndex": 71,
-      "subscribed": true,
-      "total": 33,
-      "unseen": 8
-    },
-    {
-      "id": "597089f1b3378cd394611289",
-      "name": "Archive",
-      "path": "Archive",
-      "specialUse": "\\Archive",
-      "modifyIndex": 0,
-      "subscribed": true,
-      "total": 0,
-      "unseen": 0
-    },
-    {
-      "id": "597089f1b3378cd394611287",
-      "name": "Drafts",
-      "path": "Drafts",
-      "specialUse": "\\Drafts",
-      "modifyIndex": 0,
-      "subscribed": true,
-      "total": 0,
-      "unseen": 0
+      "id": "5971da5754cfdc7f0983b8c0:444",
+      "mailbox": "59467f27535f8f0f067ba8e6",
+      "thread": "5971da7754cfdc7f0983bbde",
+      "from": {
+        "address": "sender@example.com",
+        "name": "Sender Name"
+      },
+      "subject": "Subject line",
+      "date": "2011-11-02T19:19:08.000Z",
+      "intro": "Beginning text in the message…",
+      "attachments": false,
+      "seen": true,
+      "deleted": false,
+      "flagged": false,
+      "draft": false
     }
   ]
 }
 ```
 
-### Get one mailbox
+The search uses MongoDB fulltext index, see [MongoDB docs](https://docs.mongodb.com/manual/reference/operator/query/text/#search-field) for explanation how to use it.
 
-#### GET /users/{user}/mailboxes/{mailbox}
+### Get message details
+
+#### GET /users/{user}/mailboxes/{mailbox}/messages/{message}
 
 Returns data about a specific address.
 
@@ -551,11 +554,12 @@ Returns data about a specific address.
 
 - **user** (required) is the ID of the user
 - **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
 
 **Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/597089f1b3378cd394611284"
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444"
 ```
 
 Response for a successful operation:
@@ -563,72 +567,54 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "id": "597089f1b3378cd394611284",
-  "name": "INBOX",
-  "path": "INBOX",
-  "specialUse": null,
-  "modifyIndex": 71,
-  "subscribed": true,
-  "total": 33,
-  "unseen": 8
+  "id": "5971da5754cfdc7f0983b8c0:444",
+  "from": {
+  "address": "sender@example.com",
+      "name": "Sender Name"
+  },
+  "to": [
+    {
+      "address": "testuser@example.com",
+      "name": "Test User"
+    }
+  ],
+  "subject": "Subject line",
+  "messageId": "<FA472D2A-092E-44BC-9D38-AFACE48AB98E@example.com>",
+  "date": "2011-11-02T19:19:08.000Z",
+  "seen": true,
+  "deleted": false,
+  "flagged": false,
+  "draft": false,
+  "html": [
+    "Notice that the HTML content is an array of HTML strings"
+  ],
+  "attachments": []
 }
 ```
 
-### Add a new mailbox
+### Update message details
 
-#### POST /users/{user}/mailboxes
+#### PUT /users/{user}/mailboxes/{mailbox}/messages/{message}
 
-Creates a new mailbox for an existing user account, returns the ID upon success.
-
-**Parameters**
-
-- **user** (required) is the ID of the user
-- **path** (required) is the mailbox path with slashes as folder separators. Parent folder does not have to exist. Using unicode characters is allowed.
-- **retention** optional retention time in milliseconds that applies to messages in that mailbox
-
-**Example**
-
-```
-curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes" -H 'content-type: application/json' -d '{
-  "path": "My New mailbox"
-}'
-```
-
-or as a subfolder
-
-```
-curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes" -H 'content-type: application/json' -d '{
-  "path": "Some parent/Subfolder/My New mailbox"
-}'
-```
-
-Response for a successful operation:
-
-```json
-{
-  "success": true,
-  "id": "596c9dd31b201716e764efc2"
-}
-```
-
-### Update mailbox details
-
-#### PUT /users/{user}/mailboxes/{mailbox}
-
-Updates the properties of a mailbox.
+Updates the properties of a message or move the message to another mailbox.
 
 **Parameters**
 
 - **user** (required) is the ID of the user
 - **mailbox** (required) is the ID of the mailbox
-- **path** is the optional new mailbox path if you want to rename the mailbox. INBOX can not be renamed.
-- **retention** is the optional new retention time. Changing retention time applies only to new messages. Existing messages expire once the original retention time is reached
+- **message** (required) is the ID of the message
+- **newMailbox** is the ID of the destination mailbox if you want to move the message
+- **seen** is a boolean to mark message as seen or unseen
+- **flagged** is a boolean to mark message as flagged or not
+- **draft** is a boolean to mark message as a draft or not
+- **deleted** is a boolean to mark message as deleted or not. This value is used by IMAP clients to indicate that a message should be deleted in the future
+- **expires** is either a date/timestamp to autodelete the message at given time or `false` if you want to clear the expiration date. Message is not deleted exactly on the expire time, it is only marked to be deleted and it is removed after the garbage collector process steps in.
 
 **Example**
 
 ```
-curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2" -H 'content-type: application/json' -d '{
-  "path": "New Mailbox Name"
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444" -H 'content-type: application/json' -d '{
+  "seen": true
 }'
 ```
 
@@ -639,21 +625,22 @@ Response for a successful operation:
   "success": true
 }
 ```
-### Delete a mailbox
+### Delete a message
 
-#### DELETE /users/{user}/mailboxes/{mailbox}
+#### DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}
 
-Deletes a mailbox. Only user made mailboxes can be deleted. Special mailboxes (INBOX, Trash etc) can not be deleted.
+Deletes a message from mailbox. This deletes the message entirely, in most cases consider the message to the Trash folder instead.
 
 **Parameters**
 
 - **user** (required) is the ID of the user
 - **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
 
 **Example**
 
 ```
-curl -XDELETE "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2"
+curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/mailboxes/5971da1754cfdc7f0983b2ed/messages/5971da5754cfdc7f0983b8c0:444"
 ```
 
 Response for a successful operation:
@@ -664,7 +651,7 @@ Response for a successful operation:
 }
 ```
 
-## UserQuota
+## Quota
 
 ### Recalculate user quota
 
@@ -693,7 +680,7 @@ Response for a successful operation:
 
 Be aware though that this method is not atomic and should be done only if quota counters are way off.
 
-## UserUpdates
+## Updates
 
 Get user related events as an Event Source stream
 

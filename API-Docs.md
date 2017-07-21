@@ -1,5 +1,7 @@
 Wild Duck Mail Server is scalable IMAP / POP3 server that natively exposes internal data through HTTP API. Additionally changes on user account are proactively pushed to HTTP client through an EventSource channel.
 
+All changes through HTTP API are immediately propagated to any connected IMAP clients.
+
 Users, mailboxes and messages can be managed with HTTP requests against Wild Duck API
 
 - [API Usage Info](#api-usage-info)

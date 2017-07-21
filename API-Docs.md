@@ -47,6 +47,8 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message-)
   * [Delete a message](#delete-a-message)
     + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message-)
+  * [Get message source](#get-message-source)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/message.eml](#get--users--user--mailboxes--mailbox--messages--message--messageeml)
   * [Get message attachment](#get-message-attachment)
     + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get--users--user--mailboxes--mailbox--messages--message--attachments--attachment-)
 - [Quota](#quota)
@@ -55,8 +57,1027 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
 - [Updates](#updates)
   * [Stream update events](#stream-update-events)
     + [GET /users/{user}/updates](#get--users--user--updates)
+- [API Usage Info](#api-usage-info-1)
+  * [Responses](#responses-1)
+  * [Paging](#paging-1)
+- [Users](#users-1)
+  * [Search and list users](#search-and-list-users-1)
+    + [GET /users](#get--users-1)
+  * [Get one user](#get-one-user-1)
+    + [GET /users/{user}](#get--users--user--1)
+  * [Add a new user](#add-a-new-user-1)
+    + [POST /users](#post--users-1)
+  * [Update user details](#update-user-details-1)
+    + [PUT /users/{user}](#put--users--user--1)
+- [Addresses](#addresses-1)
+  * [Search and list addresses](#search-and-list-addresses-1)
+    + [GET /addresses](#get--addresses-1)
+  * [List user addresses](#list-user-addresses-1)
+    + [GET /users/{user}/addresses](#get--users--user--addresses-1)
+  * [Get one address](#get-one-address-1)
+    + [GET /users/{user}/addresses/{address}](#get--users--user--addresses--address--1)
+  * [Add a new address](#add-a-new-address-1)
+    + [POST /users/{user}/addresses](#post--users--user--addresses-1)
+  * [Update address details](#update-address-details-1)
+    + [PUT /users/{user}/addresses/{address}](#put--users--user--addresses--address--1)
+  * [Delete an alias address](#delete-an-alias-address-1)
+    + [DELETE /users/{user}/addresses/{address}](#delete--users--user--addresses--address--1)
+- [Mailboxes](#mailboxes-1)
+  * [List existing mailboxes](#list-existing-mailboxes-1)
+    + [GET /user/{user}/mailboxes](#get--user--user--mailboxes-1)
+  * [Get one mailbox](#get-one-mailbox-1)
+    + [GET /users/{user}/mailboxes/{mailbox}](#get--users--user--mailboxes--mailbox--1)
+  * [Add a new mailbox](#add-a-new-mailbox-1)
+    + [POST /users/{user}/mailboxes](#post--users--user--mailboxes-1)
+  * [Update mailbox details](#update-mailbox-details-1)
+    + [PUT /users/{user}/mailboxes/{mailbox}](#put--users--user--mailboxes--mailbox--1)
+  * [Delete a mailbox](#delete-a-mailbox-1)
+    + [DELETE /users/{user}/mailboxes/{mailbox}](#delete--users--user--mailboxes--mailbox--1)
+- [Messages](#messages-1)
+  * [List existing messages](#list-existing-messages-1)
+    + [GET /user/{user}/mailboxes/{mailbox}/messages](#get--user--user--mailboxes--mailbox--messages-1)
+  * [Search for messages](#search-for-messages-1)
+    + [GET /user/{user}/search](#get--user--user--search-1)
+  * [Get message details](#get-message-details-1)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get--users--user--mailboxes--mailbox--messages--message--1)
+  * [Update message details](#update-message-details-1)
+    + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message--1)
+  * [Delete a message](#delete-a-message-1)
+    + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message--1)
+  * [Get message attachment](#get-message-attachment-1)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get--users--user--mailboxes--mailbox--messages--message--attachments--attachment--1)
+- [Quota](#quota-1)
+  * [Recalculate user quota](#recalculate-user-quota-1)
+    + [POST /users/{user}/quota/reset](#post--users--user--quota-reset-1)
+- [Updates](#updates-1)
+  * [Stream update events](#stream-update-events-1)
+    + [GET /users/{user}/updates](#get--users--user--updates-1)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+## API Usage Info
+
+### Responses
+
+All successful responses look like the following:
+
+```
+{
+  "success": true,
+  other response specific fields
+}
+```
+
+All failed responses look like the following:
+
+```json
+{
+  "error": "Some error message"
+}
+```
+
+### Paging
+
+For paging lists longer than allowed limit, Wild Duck API returns URLs for `next` and `previous` pages. When paging do not change these URLs yourself. If query arguments are changed then the results might be unreliable.
+
+```json
+{
+  "success": true,
+  "total": 200,
+  "page": 2,
+  "results": ["a list of results"],
+  "prev": "/an/url/to/previous/page?arg1=123&arg2=345",
+  "next": "/an/url/to/next/page?arg1=123&arg2=345"
+}
+```
+
+## Users
+
+User accounts
+
+### Search and list users
+
+#### GET /users
+
+Returns data about existing users
+
+**Parameters**
+
+- **query** is an optional string to filter username (partial match), by default all users are listed
+- **limit** is an optional number to limit listing length, defaults to 20
+
+**Example**
+
+```
+curl "http://localhost:8080/users?query=testuser01"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "query": "testuser01",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
+    {
+      "id": "5970860fcdb513ce633407a1",
+      "username": "testuser01",
+      "address": "testuser01@example.com",
+      "quota": {
+        "allowed": 1073741824,
+        "used": 0
+      },
+      "disabled": false
+    }
+  ]
+}
+```
+
+### Get one user
+
+#### GET /users/{user}
+
+Returns data about a specific user
+
+**Parameters**
+
+- **user** is the ID of the user
+
+**Example**
+
+```
+curl "http://localhost:8080/users/5970860fcdb513ce633407a1"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "5970860fcdb513ce633407a1",
+  "username": "testuser01",
+  "address": "testuser01@example.com",
+  "retention": false,
+  "limits": {
+    "quota": {
+      "allowed": 1073741824,
+      "used": 0
+    },
+    "recipients": {
+      "allowed": 2000,
+      "used": 0,
+      "ttl": false
+    },
+    "forwards": {
+      "allowed": 2000,
+      "used": 0,
+      "ttl": false
+    }
+  },
+  "activated": true,
+  "disabled": false
+}
+```
+
+Recipient/forward limits assume that messages are sent using ZoneMTA with [zonemta-wildduck](https://github.com/wildduck-email/zonemta-wildduck) plugin, otherwise the counters are not updated.
+
+### Add a new user
+
+#### POST /users
+
+Creates a new user, returns the ID upon success.
+
+**Parameters**
+
+- **username** (required) is the username of the user. This is not an email address but authentication username, use only letters and numbers
+- **password** (required) is the password for the user
+- **address** is the main email address for the user. If address is not set then a new one is generated based on the username and current domain name
+- **quota** is the maximum storage in bytes allowed for this user. If not set then the default value is used
+- **retention** is the default retention time in ms for mailboxes. Messages in Trash and Junk folders have a capped retention time of 30 days.
+- **language** is the language code for the user, eg. "en" or "et". Mailbox names for the default mailboxes (eg. "Trash") depend on the language
+- **recipients** is the maximum number of recipients allowed to send mail to in a 24h window. Requires ZoneMTA with the Wild Duck plugin
+- **forwards** is the maximum number of forwarded emails in a 24h window. Requires ZoneMTA with the Wild Duck plugin
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users" -H 'content-type: application/json' -d '{
+  "username": "testuser",
+  "password": "secretpass",
+  "address": "testuser@example.com"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "59708695cdb513ce63340801"
+}
+```
+
+After you have created an user you can use these credentials to log in to the IMAP server.
+
+### Update user details
+
+#### PUT /users/{user}
+
+Updates the properties of an user. Only specify these fields that you want to be updated.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **password** is the updated password for the user (do not set if you do not want to change user password)
+- **quota** is the maximum storage in bytes allowed for this user
+- **retention** is the default retention time in ms for mailboxes. Messages in Trash and Junk folders have a capped retention time of 30 days.
+- **language** is the language code for the user, eg. "en" or "et". Mailbox names for the default mailboxes (eg. "Trash") depend on the language
+- **recipients** is the maximum number of recipients allowed to send mail to in a 24h window. Requires ZoneMTA with the Wild Duck plugin
+- **forwards** is the maximum number of forwarded emails in a 24h window. Requires ZoneMTA with the Wild Duck plugin
+
+**Example**
+
+Set user quota to 1 kilobyte:
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6" -H 'content-type: application/json' -d '{
+  "quota": 1024
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+## Addresses
+
+Manage email addresses
+
+### Search and list addresses
+
+#### GET /addresses
+
+Returns data about existing addresses. Use this endpoint if you want to find an address but do not know to which user it belongs to.
+
+**Parameters**
+
+- **query** is an optional string to filter addresses (partial match), by default all addresses are listed
+- **limit** is an optional number to limit listing length, defaults to 20
+
+**Example**
+
+```
+curl "http://localhost:8080/addresses?query=testuser01"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "query": "testuser01",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
+    {
+      "id": "5970860fcdb513ce633407a8",
+      "address": "testuser01@example.com",
+      "user": "5970860fcdb513ce633407a1"
+    }
+  ]
+}
+```
+
+### List user addresses
+
+#### GET /users/{user}/addresses
+
+Lists all registered email addresses for an user.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/addresses"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "addresses": [
+    {
+      "id": "596c9c37ef2213165daadc6b",
+      "address": "testuser@example.com",
+      "main": true,
+      "created": "2017-07-17T11:15:03.841Z"
+    },
+    {
+      "id": "596c9dd31b201716e764efc2",
+      "address": "user@example.com",
+      "main": false,
+      "created": "2017-07-17T11:21:55.960Z"
+    }
+  ]
+}
+```
+
+### Get one address
+
+#### GET /users/{user}/addresses/{address}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **address** (required) is the ID of the address
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/addresses/596c9c37ef2213165daadc6b"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "596c9c37ef2213165daadc6b",
+  "address": "testuser@example.com",
+  "main": true,
+  "created": "2017-07-17T11:15:03.841Z"
+}
+```
+
+### Add a new address
+
+#### POST /users/{user}/addresses
+
+Creates a new email address alias for an existing user, returns the ID upon success.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **address** (required) is the email address to use as an alias for this user. You can also use internationalized email addresses like _андрис@уайлддак.орг_.
+- **main** indicates that this is the default address for that user (defaults to _false_)
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/addresses" -H 'content-type: application/json' -d '{
+  "address": "user@example.com"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "596c9dd31b201716e764efc2"
+}
+```
+
+After you have registered a new address then LMTP maildrop server starts accepting mail for it and stores messages to the users mailbox.
+
+### Update address details
+
+#### PUT /users/{user}/addresses/{address}
+
+Updates the properties of an address. Currently, only `main` can be updated.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **address** (required) is the ID of the address
+- **main** must be true. Indicates that this is the default address for that user
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/addresses/596c9dd31b201716e764efc2" -H 'content-type: application/json' -d '{
+  "main": true
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+### Delete an alias address
+
+#### DELETE /users/{user}/addresses/{address}
+
+Deletes an email address alias from an existing user.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **address** (required) is the ID of the address
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/59467f27535f8f0f067ba8e6/addresses/596c9dd31b201716e764efc2"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+## Mailboxes
+
+Manage user mailboxes
+
+### List existing mailboxes
+
+#### GET /user/{user}/mailboxes
+
+Lists existing mailboxes for an user
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **counters** is an optional GET argument to include counters (total messages, unseen messages) in listing results. Not recommended if you have a large list as checking every counter can be expensive operation.
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "mailboxes": [
+    {
+      "id": "597089f1b3378cd394611284",
+      "name": "INBOX",
+      "path": "INBOX",
+      "specialUse": null,
+      "modifyIndex": 71,
+      "subscribed": true
+    },
+    {
+      "id": "597089f1b3378cd394611289",
+      "name": "Archive",
+      "path": "Archive",
+      "specialUse": "\\Archive",
+      "modifyIndex": 0,
+      "subscribed": true
+    },
+    {
+      "id": "597089f1b3378cd394611287",
+      "name": "Drafts",
+      "path": "Drafts",
+      "specialUse": "\\Drafts",
+      "modifyIndex": 0,
+      "subscribed": true
+    }
+  ]
+}
+```
+
+List mailboxes with counters
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes?counters=true"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "mailboxes": [
+    {
+      "id": "597089f1b3378cd394611284",
+      "name": "INBOX",
+      "path": "INBOX",
+      "specialUse": null,
+      "modifyIndex": 71,
+      "subscribed": true,
+      "total": 33,
+      "unseen": 8
+    },
+    {
+      "id": "597089f1b3378cd394611289",
+      "name": "Archive",
+      "path": "Archive",
+      "specialUse": "\\Archive",
+      "modifyIndex": 0,
+      "subscribed": true,
+      "total": 0,
+      "unseen": 0
+    },
+    {
+      "id": "597089f1b3378cd394611287",
+      "name": "Drafts",
+      "path": "Drafts",
+      "specialUse": "\\Drafts",
+      "modifyIndex": 0,
+      "subscribed": true,
+      "total": 0,
+      "unseen": 0
+    }
+  ]
+}
+```
+
+### Get one mailbox
+
+#### GET /users/{user}/mailboxes/{mailbox}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/597089f1b3378cd394611284"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "597089f1b3378cd394611284",
+  "name": "INBOX",
+  "path": "INBOX",
+  "specialUse": null,
+  "modifyIndex": 71,
+  "subscribed": true,
+  "total": 33,
+  "unseen": 8
+}
+```
+
+### Add a new mailbox
+
+#### POST /users/{user}/mailboxes
+
+Creates a new mailbox for an existing user account, returns the ID upon success.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **path** (required) is the mailbox path with slashes as folder separators. Parent folder does not have to exist. Using unicode characters is allowed.
+- **retention** optional retention time in milliseconds that applies to messages in that mailbox
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes" -H 'content-type: application/json' -d '{
+  "path": "My New mailbox"
+}'
+```
+
+or as a subfolder
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes" -H 'content-type: application/json' -d '{
+  "path": "Some parent/Subfolder/My New mailbox"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "596c9dd31b201716e764efc2"
+}
+```
+
+### Update mailbox details
+
+#### PUT /users/{user}/mailboxes/{mailbox}
+
+Updates the properties of a mailbox.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **path** is the optional new mailbox path if you want to rename the mailbox. INBOX can not be renamed.
+- **retention** is the optional new retention time. Changing retention time applies only to new messages. Existing messages expire once the original retention time is reached
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2" -H 'content-type: application/json' -d '{
+  "path": "New Mailbox Name"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+### Delete a mailbox
+
+#### DELETE /users/{user}/mailboxes/{mailbox}
+
+Deletes a mailbox. Only user made mailboxes can be deleted. Special mailboxes (INBOX, Trash etc) can not be deleted.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+## Messages
+
+Manage messages in a mailbox
+
+### List existing messages
+
+#### GET /user/{user}/mailboxes/{mailbox}/messages
+
+Lists existing messages in a mailbox
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **order** optional message ordering, either "asc" or "desc". Defaults to "desc" (newer first)
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "specialUse": null,
+  "results": [
+    {
+      "id": "5971da5754cfdc7f0983b8c0:444",
+      "mailbox": "59467f27535f8f0f067ba8e6",
+      "thread": "5971da7754cfdc7f0983bbde",
+      "from": {
+        "address": "sender@example.com",
+        "name": "Sender Name"
+      },
+      "subject": "Subject line",
+      "date": "2011-11-02T19:19:08.000Z",
+      "intro": "Beginning text in the message…",
+      "attachments": false,
+      "seen": true,
+      "deleted": false,
+      "flagged": false,
+      "draft": false
+    }
+  ]
+}
+```
+
+### Search for messages
+
+#### GET /user/{user}/search
+
+Search user messages. This is a account wide search function that searches from every folder except Trash and Junk.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **query** query string to search for
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/search?query=myname"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "query": "myname",
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": false,
+  "results": [
+    {
+      "id": "5971da5754cfdc7f0983b8c0:444",
+      "mailbox": "59467f27535f8f0f067ba8e6",
+      "thread": "5971da7754cfdc7f0983bbde",
+      "from": {
+        "address": "sender@example.com",
+        "name": "Sender Name"
+      },
+      "subject": "Subject line",
+      "date": "2011-11-02T19:19:08.000Z",
+      "intro": "Beginning text in the message…",
+      "attachments": false,
+      "seen": true,
+      "deleted": false,
+      "flagged": false,
+      "draft": false
+    }
+  ]
+}
+```
+
+The search uses MongoDB fulltext index, see [MongoDB docs](https://docs.mongodb.com/manual/reference/operator/query/text/#search-field) for explanation how to use it.
+
+### Get message details
+
+#### GET /users/{user}/mailboxes/{mailbox}/messages/{message}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "5971da5754cfdc7f0983b8c0:444",
+  "from": {
+  "address": "sender@example.com",
+      "name": "Sender Name"
+  },
+  "to": [
+    {
+      "address": "testuser@example.com",
+      "name": "Test User"
+    }
+  ],
+  "subject": "Subject line",
+  "messageId": "<FA472D2A-092E-44BC-9D38-AFACE48AB98E@example.com>",
+  "date": "2011-11-02T19:19:08.000Z",
+  "seen": true,
+  "deleted": false,
+  "flagged": false,
+  "draft": false,
+  "html": [
+    "Notice that the HTML content is an array of HTML strings"
+  ],
+  "attachments": []
+}
+```
+
+### Update message details
+
+#### PUT /users/{user}/mailboxes/{mailbox}/messages/{message}
+
+Updates the properties of a message or move the message to another mailbox.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+- **newMailbox** is the ID of the destination mailbox if you want to move the message
+- **seen** is a boolean to mark message as seen or unseen
+- **flagged** is a boolean to mark message as flagged or not
+- **draft** is a boolean to mark message as a draft or not
+- **deleted** is a boolean to mark message as deleted or not. This value is used by IMAP clients to indicate that a message should be deleted in the future
+- **expires** is either a date/timestamp to autodelete the message at given time or `false` if you want to clear the expiration date. Message is not deleted exactly on the expire time, it is only marked to be deleted and it is removed after the garbage collector process steps in.
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444" -H 'content-type: application/json' -d '{
+  "seen": true
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+### Delete a message
+
+#### DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}
+
+Deletes a message from mailbox. This deletes the message entirely, in most cases consider the message to the Trash folder instead.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/mailboxes/5971da1754cfdc7f0983b2ed/messages/5971da5754cfdc7f0983b8c0:444"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Get message source
+
+#### GET /users/{user}/mailboxes/{mailbox}/messages/{message}/message.eml
+
+Returns raw message source.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444/message.eml"
+```
+
+Response for a successful operation:
+
+```
+HTTP/1.1 200 OK
+Server: Wild Duck API
+Content-Type: message/rfc822
+Date: Fri, 21 Jul 2017 19:11:04 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+Delivered-To: testuser@example.com
+Received: .....
+<rfc822 formatted message>
+```
+
+### Get message attachment
+
+#### GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+- **attachment** (required) is the ID of the attachment
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444/attachments/ATT00001"
+```
+
+Response for a successful operation:
+
+```
+HTTP/1.1 200 OK
+Server: Wild Duck API
+Content-Type: image/png
+Date: Fri, 21 Jul 2017 18:39:05 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+<attachment contents>
+```
+
+## Quota
+
+### Recalculate user quota
+
+#### POST /users/{user}/quota/reset
+
+Recalculates used storage for an user. Use this when it seems that quota counters for an user do not match with reality.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/quota/reset" -H 'content-type: application/json' -d '{}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success":true,
+  "storageUsed": 128
+}
+```
+
+Be aware though that this method is not atomic and should be done only if quota counters are way off.
+
+## Updates
+
+Get user related events as an Event Source stream
+
+### Stream update events
+
+#### GET /users/{user}/updates
+
+Streams changes in user account as EventSource stream
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/updates"
+```
+
+Response stream:
+
+```
+data: {"command":"EXISTS", "message":"596e0703f0bdd512aeac3600", "mailbox":"596c9c37ef2213165daadc65",...}
+id: 596e0703f0bdd512aeac3605
+
+data: {"command":"CREATE","mailbox":"596e09853f845a14f3620b5c","name":"My Mail",...}
+id: 596e09853f845a14f3620b5d
+```
+
+First entry in the event stream indicates that a message with id `596e0703f0bdd512aeac3600` was added to mailbox `596c9c37ef2213165daadc65`, second entry indicates that a new mailbox called *"My Mail"* with id `596e09853f845a14f3620b5c` was created.
+
+Be aware though that this connection needs to be properly closed if you do not want to end up with memory leaks.
+
+You can see a demo of catching user events when navigating to http://localhost:8080/public/ (assuming localhost:8080 is your API host).
+
+**Demo video for HTTP push**
+
+[![Stream Push Demo](https://img.youtube.com/vi/KFoO8x0mEpw/0.jpg)](https://www.youtube.com/watch?v=KFoO8x0mEpw)'>Table of contents generated with markdown-toc</a></i></small>
 
 ## API Usage Info
 

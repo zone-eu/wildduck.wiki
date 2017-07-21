@@ -2,6 +2,8 @@ Welcome to the wildduck wiki!
 
 This Wiki is mostly for notes that should not be included in main README
 
+**[API Docs](https://github.com/wildduck-email/wildduck/wiki/API-Docs)**
+
 ### Case Study
 
 * Single server of WildDuck (WildDuck + MongoDB on the same server, not a cluster)

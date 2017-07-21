@@ -47,6 +47,8 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message-)
   * [Delete a message](#delete-a-message)
     + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message-)
+  * [Get message attachment](#get-message-attachment)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get--users--user--mailboxes--mailbox--messages--message--attachments--attachment-)
 - [Quota](#quota)
   * [Recalculate user quota](#recalculate-user-quota)
     + [POST /users/{user}/quota/reset](#post--users--user--quota-reset)
@@ -884,6 +886,38 @@ Response for a successful operation:
 {
   "success": true
 }
+```
+
+### Get message attachment
+
+#### GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}
+
+Returns data about a specific address.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **mailbox** (required) is the ID of the mailbox
+- **message** (required) is the ID of the message
+- **attachment** (required) is the ID of the attachment
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444/attachments/ATT00001"
+```
+
+Response for a successful operation:
+
+```
+HTTP/1.1 200 OK
+Server: Wild Duck API
+Content-Type: image/png
+Date: Fri, 21 Jul 2017 18:39:05 GMT
+Connection: keep-alive
+Transfer-Encoding: chunked
+
+<attachment contents>
 ```
 
 ## Quota

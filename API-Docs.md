@@ -396,7 +396,7 @@ This call prepares the user to support 2FA tokens. If 2FA is already enabled the
 **Parameters**
 
 - **user** (required) is the ID of the user
-- **issuer** is the name to be shown in
+- **issuer** is the name to be shown in the Authenticator App
 - **ip** is the IP address the request was made from
 
 **Response fields**

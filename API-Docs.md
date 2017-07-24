@@ -387,6 +387,14 @@ Log entries expire after 30 days.
 
 Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to enter authentication token after successful login. Also, with 2FA enabled, master password can not be used in IMAP, POP3 or SMTP. The user must create an [Application Specific Password](#application-specific-passwords) with a correct scope for email clients using these protocols.
 
+2FA checks do not happen magically, your application must be 2FA aware:
+
+1. Authenticate user with the /authenticate call
+2. If authentication ends with `require2fa:false` then do nothing, otherwise continue with Step 3.
+3. Request TOTP token from the user before allowing to perform other actions
+4. Verify the token with `GET /user/{user}/2fa?token=123456`
+5. If token verification succeeds then user is authenticated
+
 ### Setup 2FA
 
 #### POST /users/{user}/2fa

@@ -1338,4 +1338,4 @@ You can see a demo of catching user events when navigating to http://localhost:8
 
 **Demo video for HTTP push**
 
-[![Stream Push Demo](https://img.youtube.com/vi/KFoO8x0mEpw/0.jpg)](https://www.youtube.com/watch?v=KFoO8x0mEpw)'>Table of contents generated with markdown-toc</a></i></small>
+[![Stream Push Demo](https://img.youtube.com/vi/KFoO8x0mEpw/0.jpg)](https://www.youtube.com/watch?v=KFoO8x0mEpw)

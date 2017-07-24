@@ -16,6 +16,24 @@ Users, mailboxes and messages can be managed with HTTP requests against Wild Duc
     + [POST /users](#post--users)
   * [Update user details](#update-user-details)
     + [PUT /users/{user}](#put--users--user-)
+- [Authentication](#authentication)
+  * [Authenticate an user](#authenticate-an-user)
+    + [POST /authenticate](#post--authenticate)
+  * [Setup 2FA](#setup-2fa)
+    + [POST /users/:user/2fa](#post--users--user-2fa)
+  * [Verify 2FA](#verify-2fa)
+    + [PUT /users/:user/2fa](#put--users--user-2fa)
+  * [Disable 2FA](#disable-2fa)
+    + [DELETE /users/:user/2fa](#delete--users--user-2fa)
+  * [Check 2FA](#check-2fa)
+    + [GET /users/:user/2fa](#get--users--user-2fa)
+- [Application Specific Passwords](#application-specific-passwords)
+  * [List existing passwords](#list-existing-passwords)
+    + [GET /user/{user}/asps](#get--user--user--asps)
+  * [Add a new Application Specific Password](#add-a-new-application-specific-password)
+    + [POST /users/{user}/asps](#post--users--user--asps)
+  * [Delete an Application Specific Password](#delete-an-application-specific-password)
+    + [DELETE /users/{user}/asps/{asp}](#delete--users--user--asps--asp-)
 - [Addresses](#addresses)
   * [Search and list addresses](#search-and-list-addresses)
     + [GET /addresses](#get--addresses)
@@ -260,11 +278,15 @@ Creates a new user, returns the ID upon success.
 - **username** (required) is the username of the user. This is not an email address but authentication username, use only letters and numbers
 - **password** (required) is the password for the user
 - **address** is the main email address for the user. If address is not set then a new one is generated based on the username and current domain name
+- **name** is the name for the user
+- **forward** is an email address to where all messages are forwarded to
+- **targetUrl** is an URL to where all messages are uploaded to
 - **quota** is the maximum storage in bytes allowed for this user. If not set then the default value is used
 - **retention** is the default retention time in ms for mailboxes. Messages in Trash and Junk folders have a capped retention time of 30 days.
 - **language** is the language code for the user, eg. "en" or "et". Mailbox names for the default mailboxes (eg. "Trash") depend on the language
 - **recipients** is the maximum number of recipients allowed to send mail to in a 24h window. Requires ZoneMTA with the Wild Duck plugin
 - **forwards** is the maximum number of forwarded emails in a 24h window. Requires ZoneMTA with the Wild Duck plugin
+- **ip** is the IP address the request was made from
 
 **Example**
 
@@ -272,7 +294,8 @@ Creates a new user, returns the ID upon success.
 curl -XPOST "http://localhost:8080/users" -H 'content-type: application/json' -d '{
   "username": "testuser",
   "password": "secretpass",
-  "address": "testuser@example.com"
+  "address": "testuser@example.com",
+  "ip": "192.168.10.10"
 }'
 ```
 
@@ -296,12 +319,19 @@ Updates the properties of an user. Only specify these fields that you want to be
 **Parameters**
 
 - **user** (required) is the ID of the user
+- **name** is the updated name for the user
 - **password** is the updated password for the user (do not set if you do not want to change user password)
+- **forward** is an email address to where all messages are forwarded to
+- **targetUrl** is an URL to where all messages are uploaded to
 - **quota** is the maximum storage in bytes allowed for this user
 - **retention** is the default retention time in ms for mailboxes. Messages in Trash and Junk folders have a capped retention time of 30 days.
 - **language** is the language code for the user, eg. "en" or "et". Mailbox names for the default mailboxes (eg. "Trash") depend on the language
 - **recipients** is the maximum number of recipients allowed to send mail to in a 24h window. Requires ZoneMTA with the Wild Duck plugin
 - **forwards** is the maximum number of forwarded emails in a 24h window. Requires ZoneMTA with the Wild Duck plugin
+
+If you want the user to verify existing password before changing anything you can add the following POST field:
+
+- **existingPassword** is the current password provided by the user for extra verification
 
 **Example**
 
@@ -311,6 +341,289 @@ Set user quota to 1 kilobyte:
 curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6" -H 'content-type: application/json' -d '{
   "quota": 1024
 }'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+## Authentication
+
+### Authenticate an user
+
+#### POST /authenticate
+
+Authenticates an user
+
+**Parameters**
+
+- **username** (required) is the username or one of the email addresses of the user
+- **password** (required) is the password for the user. Can be either master password or an application specific password
+- **scope** is the scope to request for (defaults to "master"). Application specific password can not be used with "master" scope. Allowed scopes are "master", "imap", "pop3", "smtp"
+- **protocol** is the application type this authentication is made from, eg "IMAP" or "API"
+- **ip** is the IP address the request was made from
+
+**Response fields**
+
+- **success** should be `true`
+- **id** is the id of the authenticated user
+- **username** is the user name of the logged in user (useful if you logged in used)
+- **scope** is the scope this authentication is valid for
+- **require2fa** if `true` the the user should also provide a 2FA token before the user is allowed to proceed
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/authenticate" -H 'content-type: application/json' -d '{
+  "username": "testuser",
+  "password": "amurboxphxvnyqre",
+  "scope": "pop3",
+  "ip": "192.168.10.10"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "5971da1754cfdc7f0983b2ec",
+  "username": "testuser",
+  "scope": "pop3",
+  "require2fa": false
+}
+```
+
+### Setup 2FA
+
+#### POST /users/:user/2fa
+
+Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to enter authentication token after successful login. Also, with 2FA enabled, master password can not be used in IMAP, POP3 or SMTP. The user must create an Application Specific Password with a correct scope for email clients using these protocols.
+
+This call prepares the user to support 2FA tokens. If 2FA is already enabled then this call fails.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **issuer** is the name to be shown in
+- **ip** is the IP address the request was made from
+
+**Response fields**
+
+- **success** should be `true`
+- **qrcode** is the data url for the 2FA QR-code. The user must scan the code and return the token with a PUT call
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/2fa" -H 'content-type: application/json' -d '{
+  "issuer": "testikas",
+  "ip": "192.168.10.10"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "qrcode": "data:image/png;base64,iVBORw0KGgoAAAANSU..."
+}
+```
+
+### Verify 2FA
+
+#### PUT /users/:user/2fa
+
+Once 2FA QR code is generated the user must return the token with this call. Once the token is successfully provided then 2FA is enabled for the account.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **token** is the 2FA token generated from the QR code
+- **ip** is the IP address the request was made from
+
+**Response fields**
+
+- **success** should be `true`
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/2fa" -H 'content-type: application/json' -d '{
+  "token": "455912",
+  "ip": "192.168.10.10"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Disable 2FA
+
+#### DELETE /users/:user/2fa
+
+Disabling 2FA re-enables master password usage for IMAP, POP3 and SMTP.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **ip** is the IP address the request was made from
+
+**Response fields**
+
+- **success** should be `true`
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/2fa?ip=192.168.10.10"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Check 2FA
+
+#### GET /users/:user/2fa
+
+Validates a TOTP token against user 2FA settings. This check should be performed when an user authentication response includes `request2fa:true`
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **token** (required) is the token to check
+- **ip** is the IP address the request was made from
+
+**Response fields**
+
+- **success** should be `true`
+
+**Example**
+
+```
+curl "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/2fa?token=123456&ip=192.168.10.10"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+## Application Specific Passwords
+
+Application Specific Passwords can be used to allow specific applications to access only specific parts of the user account. For example one password can be used to access IMAP, one for SMTP etc.
+
+### List existing passwords
+
+#### GET /user/{user}/asps
+
+Lists all application specific passwords for an user.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/asps"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "results": [
+    {
+      "id": "5975d1ac97130ca55afa0c7f",
+      "description": "OSX Mail App",
+      "scopes": [
+        "*"
+      ],
+      "created": "2017-07-24T10:53:32.136Z"
+    },
+    {
+      "id": "5975f5e5453019c6ebfed3b4",
+      "description": "Nodemailer",
+      "scopes": [
+        "smtp"
+      ],
+      "created": "2017-07-24T13:28:05.770Z"
+    }
+  ]
+}
+```
+
+### Add a new Application Specific Password
+
+#### POST /users/{user}/asps
+
+Creates a new Application Specific Password for an existing user, returns the ID upon success.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **description** (required) is the name or description for the new Application Specific Password
+- **scopes** is an array of scopes this password is valid for. Valid scopes are "imap", "pop3", "smtp" or "*" for all ASP supported scopes
+- **ip** is the IP address the request was made from
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/asps" -H 'content-type: application/json' -d '{
+  "description": "Mac OSX Mail Client",
+  "scopes": ["*"],
+  "ip": "192.168.10.10"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "59762d2f9c035be17bbb1fde",
+  "password": "mjxlzydlusadfynn"
+}
+```
+
+Resulting password should be shown to the client. This password is shown only once so if the user forgets it then the APS should be deleted and replaced with a new one.
+
+### Delete an Application Specific Password
+
+#### DELETE /users/{user}/asps/{asp}
+
+Deletes an Application Specific Password
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **asp** (required) is the ID of the Application Specific Password
+- **ip** is the IP address the request was made from
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/59467f27535f8f0f067ba8e6/asps/59762d2f9c035be17bbb1fde?ip=192.168.10.10"
 ```
 
 Response for a successful operation:
@@ -383,7 +696,7 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "addresses": [
+  "results": [
     {
       "id": "596c9c37ef2213165daadc6b",
       "address": "testuser@example.com",
@@ -538,7 +851,7 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "mailboxes": [
+  "results": [
     {
       "id": "597089f1b3378cd394611284",
       "name": "INBOX",
@@ -1347,7 +1660,7 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "addresses": [
+  "results": [
     {
       "id": "596c9c37ef2213165daadc6b",
       "address": "testuser@example.com",

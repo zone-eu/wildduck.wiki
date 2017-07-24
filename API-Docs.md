@@ -389,10 +389,10 @@ Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to
 
 2FA checks do not happen magically, your application must be 2FA aware:
 
-1. Authenticate user with the /authenticate call
+1. Authenticate user with the [/authenticate](#authenticate-an-user) call
 2. If authentication ends with `require2fa:false` then do nothing, otherwise continue with Step 3.
 3. Request TOTP token from the user before allowing to perform other actions
-4. Verify the token with `GET /user/{user}/2fa?token=123456`
+4. Check the token with [/user/{user}/2fa?token=123456]((#check-2fa))
 5. If token verification succeeds then user is authenticated
 
 ### Setup 2FA

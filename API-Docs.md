@@ -15,15 +15,17 @@ Wild Duck Mail Server is a scalable IMAP / POP3 server that natively exposes int
 - [Authentication](#authentication)
   * [Authenticate an user](#authenticate-an-user)
     + [POST /authenticate](#post--authenticate)
+  * [List the authentication log](#list-the-authentication-log)
+    + [GET /users/{user}/authlog](#get--users--user--authlog)
 - [2FA](#2fa)
   * [Setup 2FA](#setup-2fa)
-    + [POST /users/:user/2fa](#post--users--user-2fa)
+    + [POST /users/{user}/2fa](#post--users--user--2fa)
   * [Verify 2FA](#verify-2fa)
-    + [PUT /users/:user/2fa](#put--users--user-2fa)
+    + [PUT /users/{user}/2fa](#put--users--user--2fa)
   * [Disable 2FA](#disable-2fa)
-    + [DELETE /users/:user/2fa](#delete--users--user-2fa)
+    + [DELETE /users/{user}/2fa](#delete--users--user--2fa)
   * [Check 2FA](#check-2fa)
-    + [GET /users/:user/2fa](#get--users--user-2fa)
+    + [GET /users/{user}/2fa](#get--users--user--2fa)
 - [Application Specific Passwords](#application-specific-passwords)
   * [List existing passwords](#list-existing-passwords)
     + [GET /user/{user}/asps](#get--user--user--asps)
@@ -340,13 +342,54 @@ Response for a successful operation:
 }
 ```
 
+### List the authentication log
+
+#### GET /users/{user}/authlog
+
+Returns data about authentication related events. This includes also password changes, application specific password changes etc.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **limit** is an optional number to limit listing length, defaults to 20
+
+**Example**
+
+```
+curl "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/authlog"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "total": 1,
+  "page": 1,
+  "prev": false,
+  "next": "/users/5971da1754cfdc7f0983b2ec/authlog?next=eyIkb2lkIjoiNTk3NWY2YTkzNGY3NDNjODk3NWFjOTk0In0&limit=20&page=2",
+  "results": [
+    {
+      "id": "59762d2f9c035be17bbb1fdf",
+      "action": "create asp",
+      "asp": "59762d2f9c035be17bbb1fde",
+      "result": "success",
+      "ip": "192.168.10.10",
+      "created": "2017-07-24T17:23:59.041Z"
+    }
+  ]
+}
+```
+
+Log entries expire after 30 days.
+
 ## 2FA
 
 Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to enter authentication token after successful login. Also, with 2FA enabled, master password can not be used in IMAP, POP3 or SMTP. The user must create an [Application Specific Password](#application-specific-passwords) with a correct scope for email clients using these protocols.
 
 ### Setup 2FA
 
-#### POST /users/:user/2fa
+#### POST /users/{user}/2fa
 
 This call prepares the user to support 2FA tokens. If 2FA is already enabled then this call fails.
 
@@ -381,7 +424,7 @@ Response for a successful operation:
 
 ### Verify 2FA
 
-#### PUT /users/:user/2fa
+#### PUT /users/{user}/2fa
 
 Once 2FA QR code is generated the user must return the token with this call. Once the token is successfully provided then 2FA is enabled for the account.
 
@@ -414,7 +457,7 @@ Response for a successful operation:
 
 ### Disable 2FA
 
-#### DELETE /users/:user/2fa
+#### DELETE /users/{user}/2fa
 
 Disabling 2FA re-enables master password usage for IMAP, POP3 and SMTP.
 
@@ -443,7 +486,7 @@ Response for a successful operation:
 
 ### Check 2FA
 
-#### GET /users/:user/2fa
+#### GET /users/{user}/2fa
 
 Validates a TOTP token against user 2FA settings. This check should be performed when an user authentication response includes `request2fa:true`
 

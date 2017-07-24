@@ -362,7 +362,7 @@ Authenticates an user
 **Parameters**
 
 - **username** (required) is the username or one of the email addresses of the user
-- **password** (required) is the password for the user. Can be either master password or an application specific password
+- **password** (required) is the password for the user. Can be either master password or an [application specific password](#application-specific-passwords)
 - **scope** is the scope to request for (defaults to "master"). Application specific password can not be used with "master" scope. Allowed scopes are "master", "imap", "pop3", "smtp"
 - **protocol** is the application type this authentication is made from, eg "IMAP" or "API"
 - **ip** is the IP address the request was made from
@@ -373,7 +373,7 @@ Authenticates an user
 - **id** is the id of the authenticated user
 - **username** is the user name of the logged in user (useful if you logged in used)
 - **scope** is the scope this authentication is valid for
-- **require2fa** if `true` the the user should also provide a 2FA token before the user is allowed to proceed
+- **require2fa** if `true` the the user should also [provide a 2FA token](#verify-2fa) before the user is allowed to proceed
 
 **Example**
 
@@ -402,7 +402,7 @@ Response for a successful operation:
 
 #### POST /users/:user/2fa
 
-Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to enter authentication token after successful login. Also, with 2FA enabled, master password can not be used in IMAP, POP3 or SMTP. The user must create an Application Specific Password with a correct scope for email clients using these protocols.
+Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to enter authentication token after successful login. Also, with 2FA enabled, master password can not be used in IMAP, POP3 or SMTP. The user must create an [Application Specific Password](#application-specific-passwords) with a correct scope for email clients using these protocols.
 
 This call prepares the user to support 2FA tokens. If 2FA is already enabled then this call fails.
 

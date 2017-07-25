@@ -1,3 +1,5 @@
+# HTTP API
+
 Wild Duck Mail Server is a scalable IMAP / POP3 server that natively exposes internal data through an HTTP API.
 
 - [API Usage Info](#api-usage-info)
@@ -5,79 +7,89 @@ Wild Duck Mail Server is a scalable IMAP / POP3 server that natively exposes int
   * [Paging](#paging)
 - [Users](#users)
   * [Search and list users](#search-and-list-users)
-    + [GET /users](#get--users)
+    + [GET /users](#get-users)
   * [Get one user](#get-one-user)
-    + [GET /users/{user}](#get--users--user-)
+    + [GET /users/{user}](#get-users-user-)
   * [Add a new user](#add-a-new-user)
-    + [POST /users](#post--users)
+    + [POST /users](#post-users)
   * [Update user details](#update-user-details)
-    + [PUT /users/{user}](#put--users--user-)
 - [Authentication](#authentication)
   * [Authenticate an user](#authenticate-an-user)
-    + [POST /authenticate](#post--authenticate)
+    + [POST /authenticate](#post-authenticate)
   * [List the authentication log](#list-the-authentication-log)
-    + [GET /users/{user}/authlog](#get--users--user--authlog)
+    + [GET /users/{user}/authlog](#get-users-user-authlog)
 - [2FA](#2fa)
   * [Setup 2FA](#setup-2fa)
-    + [POST /users/{user}/2fa](#post--users--user--2fa)
+    + [POST /users/{user}/2fa](#post-users-user-2fa)
   * [Verify 2FA](#verify-2fa)
-    + [PUT /users/{user}/2fa](#put--users--user--2fa)
+    + [PUT /users/{user}/2fa](#put-users-user-2fa)
   * [Disable 2FA](#disable-2fa)
-    + [DELETE /users/{user}/2fa](#delete--users--user--2fa)
+    + [DELETE /users/{user}/2fa](#delete-users-user-2fa)
   * [Check 2FA](#check-2fa)
-    + [GET /users/{user}/2fa](#get--users--user--2fa)
+    + [GET /users/{user}/2fa](#get-users-user-2fa)
 - [Application Specific Passwords](#application-specific-passwords)
   * [List existing passwords](#list-existing-passwords)
-    + [GET /user/{user}/asps](#get--user--user--asps)
+    + [GET /user/{user}/asps](#get-user-user-asps)
   * [Add a new Application Specific Password](#add-a-new-application-specific-password)
-    + [POST /users/{user}/asps](#post--users--user--asps)
+    + [POST /users/{user}/asps](#post-users-user-asps)
   * [Delete an Application Specific Password](#delete-an-application-specific-password)
-    + [DELETE /users/{user}/asps/{asp}](#delete--users--user--asps--asp-)
+    + [DELETE /users/{user}/asps/{asp}](#delete-users-user-asps-asp-)
 - [Addresses](#addresses)
   * [Search and list addresses](#search-and-list-addresses)
-    + [GET /addresses](#get--addresses)
+    + [GET /addresses](#get-addresses)
   * [List user addresses](#list-user-addresses)
-    + [GET /users/{user}/addresses](#get--users--user--addresses)
+    + [GET /users/{user}/addresses](#get-users-user-addresses)
   * [Get one address](#get-one-address)
-    + [GET /users/{user}/addresses/{address}](#get--users--user--addresses--address-)
+    + [GET /users/{user}/addresses/{address}](#get-users-user-addresses-address-)
   * [Add a new address](#add-a-new-address)
-    + [POST /users/{user}/addresses](#post--users--user--addresses)
+    + [POST /users/{user}/addresses](#post-users-user-addresses)
   * [Update address details](#update-address-details)
-    + [PUT /users/{user}/addresses/{address}](#put--users--user--addresses--address-)
+    + [PUT /users/{user}/addresses/{address}](#put-users-user-addresses-address-)
   * [Delete an alias address](#delete-an-alias-address)
-    + [DELETE /users/{user}/addresses/{address}](#delete--users--user--addresses--address-)
+    + [DELETE /users/{user}/addresses/{address}](#delete-users-user-addresses-address-)
 - [Mailboxes](#mailboxes)
   * [List existing mailboxes](#list-existing-mailboxes)
-    + [GET /user/{user}/mailboxes](#get--user--user--mailboxes)
+    + [GET /user/{user}/mailboxes](#get-user-user-mailboxes)
   * [Get one mailbox](#get-one-mailbox)
-    + [GET /users/{user}/mailboxes/{mailbox}](#get--users--user--mailboxes--mailbox-)
+    + [GET /users/{user}/mailboxes/{mailbox}](#get-users-user-mailboxes-mailbox-)
   * [Add a new mailbox](#add-a-new-mailbox)
-    + [POST /users/{user}/mailboxes](#post--users--user--mailboxes)
+    + [POST /users/{user}/mailboxes](#post-users-user-mailboxes)
   * [Update mailbox details](#update-mailbox-details)
-    + [PUT /users/{user}/mailboxes/{mailbox}](#put--users--user--mailboxes--mailbox-)
+    + [PUT /users/{user}/mailboxes/{mailbox}](#put-users-user-mailboxes-mailbox-)
   * [Delete a mailbox](#delete-a-mailbox)
-    + [DELETE /users/{user}/mailboxes/{mailbox}](#delete--users--user--mailboxes--mailbox-)
+    + [DELETE /users/{user}/mailboxes/{mailbox}](#delete-users-user-mailboxes-mailbox-)
 - [Messages](#messages)
   * [List existing messages](#list-existing-messages)
-    + [GET /user/{user}/mailboxes/{mailbox}/messages](#get--user--user--mailboxes--mailbox--messages)
+    + [GET /user/{user}/mailboxes/{mailbox}/messages](#get-user-user-mailboxes-mailbox-messages)
   * [Search for messages](#search-for-messages)
-    + [GET /user/{user}/search](#get--user--user--search)
+    + [GET /user/{user}/search](#get-user-user-search)
   * [Get message details](#get-message-details)
-    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get--users--user--mailboxes--mailbox--messages--message-)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get-users-user-mailboxes-mailbox-messages-message-)
   * [Update message details](#update-message-details)
-    + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message-)
+    + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put-users-user-mailboxes-mailbox-messages-message-)
   * [Delete a message](#delete-a-message)
-    + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message-)
+    + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete-users-user-mailboxes-mailbox-messages-message-)
   * [Get message source](#get-message-source)
-    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/message.eml](#get--users--user--mailboxes--mailbox--messages--message--messageeml)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/message.eml](#get-users-user-mailboxes-mailbox-messages-message-messageeml)
   * [Get message attachment](#get-message-attachment)
-    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get--users--user--mailboxes--mailbox--messages--message--attachments--attachment-)
+    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get-users-user-mailboxes-mailbox-messages-message-attachments-attachment-)
+- [Filters](#filters)
+  * [Create new filter](#create-new-filter)
+    + [POST /users/{user}/filters](#post-users-user-filters)
+  * [List existing filters](#list-existing-filters)
+    + [GET /user/{user}/filters](#get-user-user-filters)
+  * [Get filter details](#get-filter-details)
+    + [GET /users/{user}/filters/{filter}](#get-users-user-filters-filter-)
+  * [Update filter details](#update-filter-details)
+    + [PUT /users/{user}/filters/{filter}](#put-users-user-filters-filter-)
+  * [Delete a filter](#delete-a-filter)
+    + [DELETE /users/{user}/filters/{filter}](#delete-users-user-filters-filter-)
 - [Quota](#quota)
   * [Recalculate user quota](#recalculate-user-quota)
-    + [POST /users/{user}/quota/reset](#post--users--user--quota-reset)
+    + [POST /users/{user}/quota/reset](#post-users-user-quota-reset)
 - [Updates](#updates)
   * [Stream update events](#stream-update-events)
-    + [GET /users/{user}/updates](#get--users--user--updates)
+    + [GET /users/{user}/updates](#get-users-user-updates)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -1046,7 +1058,7 @@ Response for a successful operation:
 
 ## Messages
 
-Manage messages in a mailbox
+Manage messages in a mailbox. While other data types usually have a 24 byte hex string ID value then message object have integers as IDs. These values map to IMAP UID values.
 
 ### List existing messages
 
@@ -1320,6 +1332,202 @@ Connection: keep-alive
 Transfer-Encoding: chunked
 
 <attachment contents>
+```
+
+## Filters
+
+Manage message filters. Filters are applied to incoming messages in LMTP and these can be used to move specific messages to specific mailboxes, mark messages as seen etc.
+
+### Create new filter
+
+#### POST /users/{user}/filters
+
+Creates a filter
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **filter** (required) is the ID of the filter to update
+- **name** is the name of the filter
+- **query_from** is a string to match against the From: header
+- **query_to** is a string to match against the To:/Cs: headers
+- **query_subject** is a string to match against the Subject: header
+- **query_text** is a string to match against the message text
+- **query_ha** is a boolean that requires the message to have attachments (true) or not attachments (false)
+- **query_size** is a number that requires the RFC822 message size be larger than (positive integer) or smaller than (negative integer)
+- **action_seen** is a boolean that marks message as seen (true) or unseen (false)
+- **action_flag** is a boolean that marks message as flagged (true) or not (false)
+- **action_delete** is a boolean that makes the message to be deleted immediately (true). This action does not initiate a bounce, the message is dropeed silently
+- **action_spam** is a boolean that marks message as spam (true) or not spam (false). Spam messages are automatically moved to the Junk mailbox
+- **action_mailbox** is the mailbox ID the message should me moved to
+- **action_forward** is an email address the message should be forwarded to. You can also mix this action with `delete`.
+- **action_targetUrl** is a web URL the message should be uploaded to
+
+If a key is not included or is empty in update payload then the key is not used for when filtering.
+
+**Example**
+
+This example sets up a filter to search for "abc" in From: header, matching messages are flagged.
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/filters" -H 'content-type: application/json' -d '{
+  "query_from": "abc",
+  "action_flag": true
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### List existing filters
+
+#### GET /user/{user}/filters
+
+Lists existing messages in a mailbox
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+The listing entries include query and action arrays. These are meant to be human readable descriptions divided into tuples. This would allow using translation on the left side elements (keys). In the end these values should be joined together into a description string.
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/filters"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "results": [
+    {
+      "id": "59759c440e1d676f15e76b5f",
+      "name": "Flag messages from abc",
+      "query": [
+        [
+          "from",
+          "(abc)"
+        ]
+      ],
+      "action": [
+        [
+          "flag it"
+        ]
+      ],
+      "created": "2017-07-24T07:05:40.355Z"
+    }
+  ]
+}
+```
+
+### Get filter details
+
+#### GET /users/{user}/filters/{filter}
+
+Returns data about a specific filter.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **filter** (required) is the ID of the filter
+
+**Example**
+
+```
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/filters/59759c440e1d676f15e76b5f"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "id": "59759c440e1d676f15e76b5f",
+  "name": "Flag messages from abc",
+  "created": "2017-07-24T07:05:40.355Z",
+  "query_from": "abc",
+  "action_flag": true
+}
+```
+
+### Update filter details
+
+#### PUT /users/{user}/filters/{filter}
+
+Updates the properties of a filter. To unset a specific key use an empty string as the value.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **filter** (required) is the ID of the filter to update
+- **name** is the name of the filter
+- **query_from** is a string to match against the From: header
+- **query_to** is a string to match against the To:/Cs: headers
+- **query_subject** is a string to match against the Subject: header
+- **query_text** is a string to match against the message text
+- **query_ha** is a boolean that requires the message to have attachments (true) or not attachments (false)
+- **query_size** is a number that requires the RFC822 message size be larger than (positive integer) or smaller than (negative integer)
+- **action_seen** is a boolean that marks message as seen (true) or unseen (false)
+- **action_flag** is a boolean that marks message as flagged (true) or not (false)
+- **action_delete** is a boolean that makes the message to be deleted immediately (true). This action does not initiate a bounce, the message is dropeed silently
+- **action_spam** is a boolean that marks message as spam (true) or not spam (false). Spam messages are automatically moved to the Junk mailbox
+- **action_mailbox** is the mailbox ID the message should me moved to
+- **action_forward** is an email address the message should be forwarded to. You can also mix this action with `delete`.
+- **action_targetUrl** is a web URL the message should be uploaded to
+
+If a key is not included in update payload then the value is left as is. Empty value clears the key if it is set.
+
+**Example**
+
+This example clears query_from, requires messages to have attachments and marks these as spam
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/filters/59759c440e1d676f15e76b5f" -H 'content-type: application/json' -d '{
+  "query_from": "",
+  "query_ha": true,
+  "action_spam": true
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Delete a filter
+
+#### DELETE /users/{user}/filters/{filter}
+
+Deletes a message filter.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **filter** (required) is the ID of the filter
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/59467f27535f8f0f067ba8e6/filters/59759c440e1d676f15e76b5f"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
 ```
 
 ## Quota

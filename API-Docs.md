@@ -256,7 +256,7 @@ After you have created an user you can use these credentials to log in to the IM
 
 ### Update user details
 
-#### PUT /users/{user}
+####/users/{user}
 
 Updates the properties of an user. Only specify these fields that you want to be updated.
 
@@ -1202,7 +1202,7 @@ Response for a successful operation:
 
 #### PUT /users/{user}/mailboxes/{mailbox}/messages/{message}
 
-Updates the properties of a message or move the message to another mailbox.
+Updates the properties of a message or move the message to another mailbox. This call can be used to modify more than a single message at once (see the "messge" parameter description).
 
 **Parameters**
 

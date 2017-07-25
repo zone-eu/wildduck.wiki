@@ -97,6 +97,16 @@ This API is not meant to be used by end users but your application.
 
 ## API Usage Info
 
+### Authentication
+
+This API should be used by your application and not by the end users directly, so normally it should probably be hidden behind a firewall.
+
+To add another layer of protection the API can be set to require an access token. The token value can be set in configuration file "api.accessToken". If the value is set, then all requests against the API must include a query argument *accessToken* with the same value as in the configuration file.
+
+```
+curl "http://localhost:8080/users?query=testuser01&accessToken=secrettoken"
+```
+
 ### Responses
 
 All successful responses look like the following:

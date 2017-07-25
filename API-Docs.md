@@ -1078,7 +1078,7 @@ Response for a successful operation:
   "specialUse": null,
   "results": [
     {
-      "id": "5971da5754cfdc7f0983b8c0:444",
+      "id": 444,
       "mailbox": "59467f27535f8f0f067ba8e6",
       "thread": "5971da7754cfdc7f0983bbde",
       "from": {
@@ -1128,7 +1128,7 @@ Response for a successful operation:
   "next": false,
   "results": [
     {
-      "id": "5971da5754cfdc7f0983b8c0:444",
+      "id": 444,
       "mailbox": "59467f27535f8f0f067ba8e6",
       "thread": "5971da7754cfdc7f0983bbde",
       "from": {
@@ -1165,7 +1165,7 @@ Returns data about a specific address.
 **Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444"
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/444"
 ```
 
 Response for a successful operation:
@@ -1173,7 +1173,7 @@ Response for a successful operation:
 ```json
 {
   "success": true,
-  "id": "5971da5754cfdc7f0983b8c0:444",
+  "id": 444,
   "from": {
   "address": "sender@example.com",
       "name": "Sender Name"
@@ -1208,8 +1208,8 @@ Updates the properties of a message or move the message to another mailbox.
 
 - **user** (required) is the ID of the user
 - **mailbox** (required) is the ID of the mailbox
-- **message** (required) is the ID of the message
-- **newMailbox** is the ID of the destination mailbox if you want to move the message
+- **message** (required) is the ID of the message (eg. "messages/444") or a comma separated list of IDs (eg. "messages/444,445,446") or a range of message IDs (eg. "messages/444:446")
+- **moveTo** is the ID of the destination mailbox if you want to move the message
 - **seen** is a boolean to mark message as seen or unseen
 - **flagged** is a boolean to mark message as flagged or not
 - **draft** is a boolean to mark message as a draft or not
@@ -1219,7 +1219,7 @@ Updates the properties of a message or move the message to another mailbox.
 **Example**
 
 ```
-curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444" -H 'content-type: application/json' -d '{
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/444" -H 'content-type: application/json' -d '{
   "seen": true
 }'
 ```
@@ -1246,7 +1246,7 @@ Deletes a message from mailbox. This deletes the message entirely, in most cases
 **Example**
 
 ```
-curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/mailboxes/5971da1754cfdc7f0983b2ed/messages/5971da5754cfdc7f0983b8c0:444"
+curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/mailboxes/5971da1754cfdc7f0983b2ed/messages/444"
 ```
 
 Response for a successful operation:
@@ -1272,7 +1272,7 @@ Returns raw message source.
 **Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444/message.eml"
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/444/message.eml"
 ```
 
 Response for a successful operation:
@@ -1306,7 +1306,7 @@ Returns data about a specific address.
 **Example**
 
 ```
-curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/5971da5754cfdc7f0983b8c0:444/attachments/ATT00001"
+curl "http://localhost:8080/users/59467f27535f8f0f067ba8e6/mailboxes/596c9dd31b201716e764efc2/messages/444/attachments/ATT00001"
 ```
 
 Response for a successful operation:

@@ -2,6 +2,8 @@
 
 Wild Duck Mail Server is a scalable IMAP / POP3 server that natively exposes internal data through an HTTP API.
 
+This API is not meant to be used by end users but your application.
+
 - [API Usage Info](#api-usage-info)
   * [Responses](#responses)
   * [Paging](#paging)
@@ -591,6 +593,7 @@ Creates a new Application Specific Password for an existing user, returns the ID
 - **user** (required) is the ID of the user
 - **description** (required) is the name or description for the new Application Specific Password
 - **scopes** is an array of scopes this password is valid for. Valid scopes are "imap", "pop3", "smtp" or "*" for all ASP supported scopes
+- **generateMobileconfig** is a boolean. If true, then the result includes a base64 formatted profile file to autoconfigure OSX and iOS mail clients
 - **ip** is the IP address the request was made from
 
 **Example**
@@ -613,7 +616,29 @@ Response for a successful operation:
 }
 ```
 
-Resulting password should be shown to the client. This password is shown only once so if the user forgets it then the APS should be deleted and replaced with a new one.
+Or with the profile file
+
+```
+curl -XPOST "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/asps" -H 'content-type: application/json' -d '{
+    "description": "Mac OSX Mail Client",
+    "scopes": ["imap"],
+    "generateMobileconfig": true
+    "ip": "192.168.10.10"
+}'
+```
+
+and the result:
+
+```json
+{
+  "success": true,
+  "id": "59773be3a7bc855155286d91",
+  "password": "slrfwaavyzmatgxf",
+  "mobileconfig": "MIIO8gYJKoZIhvcNAQcCo..."
+}
+```
+
+Resulting password should be shown to the client. This password is shown only once so if the user forgets it then the APS should be deleted and replaced with a new one. Mobileconfig file should be sent to the client with Content-Type value of `application/x-apple-aspen-config`.
 
 ### Delete an Application Specific Password
 

@@ -23,3 +23,7 @@ Both password and TOTP checks are rate limited. By default it is allowed to make
 ## PGP
 
 Wild Duck is able to encrypt all added messages with users public PGP key, this includes messages received via LMTP, messages uploaded from IMAP (Drafts, Sent Mail) and messages uploaded by the MSA.
+
+## Auditing
+
+All authentication related events (this also includes modifications in authentication information) are logged and logs are kept for 30 days. Authentication event includes action (eg. "authentication", result (eg. "success"), IP address and a few other values.

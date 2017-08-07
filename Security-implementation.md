@@ -1,6 +1,6 @@
 ## Passwords
 
-User password is hashed with bcrypt, using 12 rounds. Password is stored in the user entry in the users database.
+User password is hashed with bcrypt, using 12 rounds. Password hash is stored in the user entry in the users database.
 
 ## 2FA
 

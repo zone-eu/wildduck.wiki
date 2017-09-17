@@ -12,11 +12,15 @@ Wild Duck IRC is not a typical IRC server. It does not connect to the IRC networ
 3. Connect to the server with your favorite IRC client
 4. Authenticate using your account password
 
-You are probably going to see a lot of warning about missing commands etc. but in general it should be usable.
+You are probably going to see some warnings about missing commands etc. but in general it should be usable.
 
 **Note about usernames**
 
 When logging in with an email address as username you can replace the @ symbol in the address with + symbol (`username@example.com` can also identify as `username+example.com`)
+
+**Note about passwords**
+
+Just as with all other Wild Duck services you can either use your account master password to authenticate (if 2FA is not enabled) or an application specific password. All authentication attempts are logged to the central account auth log. Application specific passwords can also be assigned for 'irc' only so these would not be usable to access other protocols.
 
 ### Planned features
 

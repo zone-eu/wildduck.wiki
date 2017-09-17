@@ -12,7 +12,7 @@ When logging in with an email address as username you can replace the @ symbol i
 
 > These features are not yet available
 
-* **Logging**. All chats, both group and private would be logged and exposed via API. Logs would be searchable using full text search (log access requires being part of that group or private chat).
+* **Logging**. All chats, both group and private would be logged and exposed via API. Logs would be searchable using full text search (log access requires being part of that group or private chat, group chat access starts with the first JOIN and ends with PART, being online/offline does not count).
 * **history command**. Custom command `/history <linecount>` would replay the latest linecount messages from the chat log
 * **Multi access**. Logging in with the same nick/user from different devices. The server would normalize the client list so the same user would be listed just once.
 * **Namespaces**. All users would be part of a specific namespace (most probably by the domain name). Channel and nick names are unique inside a namespace but not globally. For example every namespace can have their own "#test" channel that only the members of that namespace would see.

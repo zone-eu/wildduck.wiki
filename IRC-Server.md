@@ -8,6 +8,15 @@ Wild Duck IRC is not a typical IRC server. It does not connect to the IRC networ
 
 When logging in with an email address as username you can replace the @ symbol in the address with + symbol (`username@example.com` can also identify as `username+example.com`)
 
+### Planned features
+
+> These features are not yet available
+
+* **Logging**. All chats, both group and private would be logged and exposed via API. Logs would be searchable using full text search (log access requires being part of that group or private chat).
+* **history command**. Custom command `/history <linecount>` would replay the latest linecount messages from the chat log
+* **Multi access**. Logging in with the same nick/user from different devices. The server would normalize the client list so the same user would be listed just once.
+* **Namespaces**. All users would be part of a specific namespace (most probably by the domain name). Channel and nick names are unique inside a namespace but not globally. For example every namespace can have their own "#test" channel that only the members of that namespace would see.
+
 ### Supported authentication schemes
 
 All authentication schemes use USER value as the username. NICK is not used for authentication.

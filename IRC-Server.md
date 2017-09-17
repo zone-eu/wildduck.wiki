@@ -2,6 +2,8 @@
 
 WildDuck has an IRC server component built in that allows for the server users to connect using IRC. Unauthenticated access is not allowed, all users need to authenticate with their account or application-specific password.
 
+Wild Duck IRC is not a typical IRC server. It does not connect to the IRC network and only allows team access making it only useful as an internal group chat server.
+
 **Note about usernames**
 
 When logging in with an email address as username you can replace the @ symbol in the address with + symbol (`username@example.com` can also identify as `username+example.com`)

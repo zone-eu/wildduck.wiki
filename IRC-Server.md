@@ -8,7 +8,7 @@ Wild Duck IRC is not a typical IRC server. It does not connect to the IRC networ
 
 1. Enable the server in the [IRC config](https://github.com/nodemailer/wildduck/blob/9b54586e2aa0a9a966525ae75c7b7c3793c1763d/config/irc.toml#L2
 )
-2. Start Wild Duck (make sure it runs in a single process mode)
+2. Start Wild Duck (make sure it runs in a single process mode (at least for now))
 3. Connect to the server with your favorite IRC client
 4. Authenticate using your account password
 

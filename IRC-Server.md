@@ -4,6 +4,16 @@ WildDuck has an IRC server component built in that allows for the server users t
 
 Wild Duck IRC is not a typical IRC server. It does not connect to the IRC network and only allows team access making it mostly useful as an internal group chat server.
 
+## Usage
+
+1. Enable the server in the [IRC config](https://github.com/nodemailer/wildduck/blob/9b54586e2aa0a9a966525ae75c7b7c3793c1763d/config/irc.toml#L2
+)
+2. Start Wild Duck (make sure it runs in a single process mode)
+3. Connect to the server with your favorite IRC client
+4. Authenticate using your account password
+
+You are probably going to see a lot of warning about missing commands etc. but in general it should be usable.
+
 **Note about usernames**
 
 When logging in with an email address as username you can replace the @ symbol in the address with + symbol (`username@example.com` can also identify as `username+example.com`)

@@ -8,7 +8,7 @@ Wild Duck IRC is not a typical IRC server. It does not connect to the IRC networ
 
 The following features are already implemented
 
-1. **Multi access** – users can log in using the same account from different devices. Other users would only see a single instance of that user.
+1. **Multi access** – users can log in using the same account from different devices. Other users would only see a single instance of that user. All instances of the same user share the same nick and are joined to the same channels.
 2. **Persistent channels** – user remains as a channel member until PART is called. If an user QUITs and then reconnects the user is automatically re-joined to old channels as if the user never left
 3. **History** – after logged in, all unseen messages are sent to the user (this does not include messages already seen by the same user in other devices). If the client supports server-time extension, then messages are tagged with actual timestamps.
 4. **Namespaces** – users can only access channels and other users in their specific namespace

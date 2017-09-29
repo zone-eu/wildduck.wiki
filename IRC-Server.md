@@ -4,13 +4,27 @@ WildDuck has an IRC server component built in that allows for the server users t
 
 Wild Duck IRC is not a typical IRC server. It does not connect to the IRC network and only allows team access making it mostly useful as an internal group chat server.
 
+### Features
+
+The following features are already implemented
+
+1. **Multi access** – users can log in using the same account from different devices. Other users would only see a single instance of that user.
+2. **Persistent channels** – user remains as a channel member until PART is called. If an user QUITs and then reconnects the user is automatically re-joined to old channels as if the user never left
+3. **History** – after logged in, all unseen messages are sent to the user (this does not include messages already seen by the same user in other devices). If the client supports server-time extension, then messages are tagged with actual timestamps.
+4. **Namespaces** – users can only access channels and other users in their specific namespace
+
+### Notes
+
+1. No ops, all users are equal, they can create and join any channel in their namespace
+2. No kicking or moderation. Wild Duck IRC server assumes that if an user has already access to a specific namespace then they are privileged enough not to be moderated. There is no anonymous access.
+3. A lot of commands do not work yet
+
 ## Usage
 
 1. Enable the server in the [IRC config](https://github.com/nodemailer/wildduck/blob/9b54586e2aa0a9a966525ae75c7b7c3793c1763d/config/irc.toml#L2
 )
-2. Start Wild Duck (make sure it runs in a single process mode (at least for now))
-3. Connect to the server with your favorite IRC client
-4. Authenticate using your account password
+2. Connect to the server with your favorite IRC client
+3. Authenticate using your account password
 
 You are probably going to see some warnings about missing commands etc. but in general it should be usable.
 
@@ -21,15 +35,6 @@ When logging in with an email address as username you can replace the @ symbol i
 **Note about passwords**
 
 Just as with all other Wild Duck services you can either use your account master password to authenticate (if 2FA is not enabled) or an application specific password. All authentication attempts are logged to the central account auth log. Application specific passwords can also be assigned for 'irc' only so these would not be usable to access other protocols.
-
-### Planned features
-
-> These features are not yet available
-
-* **Logging**. All chats, both group and private would be logged and exposed via API. Logs would be searchable using full text search (log access requires being part of that group or private chat, group chat access starts with the first JOIN and ends with PART, being online/offline does not count).
-* **history command**. Custom command `/history <linecount>` would replay the latest linecount messages from the chat log
-* **Multi access**. Logging in with the same nick/user from different devices. The server would normalize the client list so the same user would be listed just once.
-* **Namespaces**. All users would be part of a specific namespace (most probably by the domain name). Channel and nick names are unique inside a namespace but not globally. For example every namespace can have their own "#test" channel that only the members of that namespace would see.
 
 ### Supported authentication schemes
 

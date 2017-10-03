@@ -4,94 +4,108 @@ Wild Duck Mail Server is a scalable IMAP / POP3 server that natively exposes int
 
 This API is not meant to be used by end users but your application.
 
-- [API Usage Info](#api-usage-info)
-  * [Responses](#responses)
-  * [Paging](#paging)
-- [Users](#users)
-  * [Search and list users](#search-and-list-users)
-    + [GET /users](#get-users)
-  * [Get one user](#get-one-user)
-    + [GET /users/{user}](#get-users-user-)
-  * [Add a new user](#add-a-new-user)
-    + [POST /users](#post-users)
-  * [Update user details](#update-user-details)
-- [Authentication](#authentication)
-  * [Authenticate an user](#authenticate-an-user)
-    + [POST /authenticate](#post-authenticate)
-  * [List the authentication log](#list-the-authentication-log)
-    + [GET /users/{user}/authlog](#get-users-user-authlog)
-- [2FA](#2fa)
-  * [Setup 2FA](#setup-2fa)
-    + [POST /users/{user}/2fa](#post-users-user-2fa)
-  * [Verify 2FA](#verify-2fa)
-    + [PUT /users/{user}/2fa](#put-users-user-2fa)
-  * [Disable 2FA](#disable-2fa)
-    + [DELETE /users/{user}/2fa](#delete-users-user-2fa)
-  * [Check 2FA](#check-2fa)
-    + [GET /users/{user}/2fa](#get-users-user-2fa)
-- [Application Specific Passwords](#application-specific-passwords)
-  * [List existing passwords](#list-existing-passwords)
-    + [GET /user/{user}/asps](#get-user-user-asps)
-  * [Add a new Application Specific Password](#add-a-new-application-specific-password)
-    + [POST /users/{user}/asps](#post-users-user-asps)
-  * [Delete an Application Specific Password](#delete-an-application-specific-password)
-    + [DELETE /users/{user}/asps/{asp}](#delete-users-user-asps-asp-)
-- [Addresses](#addresses)
-  * [Search and list addresses](#search-and-list-addresses)
-    + [GET /addresses](#get-addresses)
-  * [List user addresses](#list-user-addresses)
-    + [GET /users/{user}/addresses](#get-users-user-addresses)
-  * [Get one address](#get-one-address)
-    + [GET /users/{user}/addresses/{address}](#get-users-user-addresses-address-)
-  * [Add a new address](#add-a-new-address)
-    + [POST /users/{user}/addresses](#post-users-user-addresses)
-  * [Update address details](#update-address-details)
-    + [PUT /users/{user}/addresses/{address}](#put-users-user-addresses-address-)
-  * [Delete an alias address](#delete-an-alias-address)
-    + [DELETE /users/{user}/addresses/{address}](#delete-users-user-addresses-address-)
-- [Mailboxes](#mailboxes)
-  * [List existing mailboxes](#list-existing-mailboxes)
-    + [GET /user/{user}/mailboxes](#get-user-user-mailboxes)
-  * [Get one mailbox](#get-one-mailbox)
-    + [GET /users/{user}/mailboxes/{mailbox}](#get-users-user-mailboxes-mailbox-)
-  * [Add a new mailbox](#add-a-new-mailbox)
-    + [POST /users/{user}/mailboxes](#post-users-user-mailboxes)
-  * [Update mailbox details](#update-mailbox-details)
-    + [PUT /users/{user}/mailboxes/{mailbox}](#put-users-user-mailboxes-mailbox-)
-  * [Delete a mailbox](#delete-a-mailbox)
-    + [DELETE /users/{user}/mailboxes/{mailbox}](#delete-users-user-mailboxes-mailbox-)
-- [Messages](#messages)
-  * [List existing messages](#list-existing-messages)
-    + [GET /user/{user}/mailboxes/{mailbox}/messages](#get-user-user-mailboxes-mailbox-messages)
-  * [Search for messages](#search-for-messages)
-    + [GET /user/{user}/search](#get-user-user-search)
-  * [Get message details](#get-message-details)
-    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get-users-user-mailboxes-mailbox-messages-message-)
-  * [Update message details](#update-message-details)
-    + [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put-users-user-mailboxes-mailbox-messages-message-)
-  * [Delete a message](#delete-a-message)
-    + [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete-users-user-mailboxes-mailbox-messages-message-)
-  * [Get message source](#get-message-source)
-    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/message.eml](#get-users-user-mailboxes-mailbox-messages-message-messageeml)
-  * [Get message attachment](#get-message-attachment)
-    + [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get-users-user-mailboxes-mailbox-messages-message-attachments-attachment-)
-- [Filters](#filters)
-  * [Create new filter](#create-new-filter)
-    + [POST /users/{user}/filters](#post-users-user-filters)
-  * [List existing filters](#list-existing-filters)
-    + [GET /user/{user}/filters](#get-user-user-filters)
-  * [Get filter details](#get-filter-details)
-    + [GET /users/{user}/filters/{filter}](#get-users-user-filters-filter-)
-  * [Update filter details](#update-filter-details)
-    + [PUT /users/{user}/filters/{filter}](#put-users-user-filters-filter-)
-  * [Delete a filter](#delete-a-filter)
-    + [DELETE /users/{user}/filters/{filter}](#delete-users-user-filters-filter-)
-- [Quota](#quota)
-  * [Recalculate user quota](#recalculate-user-quota)
-    + [POST /users/{user}/quota/reset](#post-users-user-quota-reset)
-- [Updates](#updates)
-  * [Stream update events](#stream-update-events)
-    + [GET /users/{user}/updates](#get-users-user-updates)
+- [HTTP API](#http-api)
+  * [API Usage Info](#api-usage-info)
+    + [Authentication](#authentication)
+    + [Responses](#responses)
+    + [Paging](#paging)
+  * [Users](#users)
+    + [Search and list users](#search-and-list-users)
+      - [GET /users](#get--users)
+    + [Get one user](#get-one-user)
+      - [GET /users/{user}](#get--users--user-)
+    + [Add a new user](#add-a-new-user)
+      - [POST /users](#post--users)
+    + [Update user details](#update-user-details)
+      - [PUT /users/{user}](#put--users--user-)
+    + [Log out user from all IMAP sessions](#log-out-user-from-all-imap-sessions)
+      - [PUT /users/{user}/logout](#put--users--user--logout)
+    + [Reset user password](#reset-user-password)
+      - [POST /users/{user}/password/reset](#post--users--user--password-reset)
+  * [Authentication](#authentication-1)
+    + [Authenticate an user](#authenticate-an-user)
+      - [POST /authenticate](#post--authenticate)
+    + [List the authentication log](#list-the-authentication-log)
+      - [GET /users/{user}/authlog](#get--users--user--authlog)
+  * [2FA](#2fa)
+    + [Setup 2FA](#setup-2fa)
+      - [POST /users/{user}/2fa](#post--users--user--2fa)
+    + [Verify 2FA](#verify-2fa)
+      - [PUT /users/{user}/2fa](#put--users--user--2fa)
+    + [Disable 2FA](#disable-2fa)
+      - [DELETE /users/{user}/2fa](#delete--users--user--2fa)
+    + [Check 2FA](#check-2fa)
+      - [GET /users/{user}/2fa](#get--users--user--2fa)
+  * [Application Specific Passwords](#application-specific-passwords)
+    + [List existing passwords](#list-existing-passwords)
+      - [GET /user/{user}/asps](#get--user--user--asps)
+    + [Add a new Application Specific Password](#add-a-new-application-specific-password)
+      - [POST /users/{user}/asps](#post--users--user--asps)
+    + [Delete an Application Specific Password](#delete-an-application-specific-password)
+      - [DELETE /users/{user}/asps/{asp}](#delete--users--user--asps--asp-)
+  * [Addresses](#addresses)
+    + [Search and list addresses](#search-and-list-addresses)
+      - [GET /addresses](#get--addresses)
+    + [List user addresses](#list-user-addresses)
+      - [GET /users/{user}/addresses](#get--users--user--addresses)
+    + [Get one address](#get-one-address)
+      - [GET /users/{user}/addresses/{address}](#get--users--user--addresses--address-)
+    + [Add a new address](#add-a-new-address)
+      - [POST /users/{user}/addresses](#post--users--user--addresses)
+    + [Update address details](#update-address-details)
+      - [PUT /users/{user}/addresses/{address}](#put--users--user--addresses--address-)
+    + [Delete an alias address](#delete-an-alias-address)
+      - [DELETE /users/{user}/addresses/{address}](#delete--users--user--addresses--address-)
+  * [Mailboxes](#mailboxes)
+    + [List existing mailboxes](#list-existing-mailboxes)
+      - [GET /user/{user}/mailboxes](#get--user--user--mailboxes)
+    + [Get one mailbox](#get-one-mailbox)
+      - [GET /users/{user}/mailboxes/{mailbox}](#get--users--user--mailboxes--mailbox-)
+    + [Add a new mailbox](#add-a-new-mailbox)
+      - [POST /users/{user}/mailboxes](#post--users--user--mailboxes)
+    + [Update mailbox details](#update-mailbox-details)
+      - [PUT /users/{user}/mailboxes/{mailbox}](#put--users--user--mailboxes--mailbox-)
+    + [Delete a mailbox](#delete-a-mailbox)
+      - [DELETE /users/{user}/mailboxes/{mailbox}](#delete--users--user--mailboxes--mailbox-)
+  * [Messages](#messages)
+    + [List existing messages](#list-existing-messages)
+      - [GET /user/{user}/mailboxes/{mailbox}/messages](#get--user--user--mailboxes--mailbox--messages)
+    + [Search for messages](#search-for-messages)
+      - [GET /user/{user}/search](#get--user--user--search)
+    + [Get message details](#get-message-details)
+      - [GET /users/{user}/mailboxes/{mailbox}/messages/{message}](#get--users--user--mailboxes--mailbox--messages--message-)
+    + [Update message details](#update-message-details)
+      - [PUT /users/{user}/mailboxes/{mailbox}/messages/{message}](#put--users--user--mailboxes--mailbox--messages--message-)
+    + [Delete a message](#delete-a-message)
+      - [DELETE /users/{user}/mailboxes/{mailbox}/messages/{message}](#delete--users--user--mailboxes--mailbox--messages--message-)
+    + [Get message source](#get-message-source)
+      - [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/message.eml](#get--users--user--mailboxes--mailbox--messages--message--messageeml)
+    + [Get message attachment](#get-message-attachment)
+      - [GET /users/{user}/mailboxes/{mailbox}/messages/{message}/attachments/{attachment}](#get--users--user--mailboxes--mailbox--messages--message--attachments--attachment-)
+  * [Filters](#filters)
+    + [Create new filter](#create-new-filter)
+      - [POST /users/{user}/filters](#post--users--user--filters)
+    + [List existing filters](#list-existing-filters)
+      - [GET /user/{user}/filters](#get--user--user--filters)
+    + [Get filter details](#get-filter-details)
+      - [GET /users/{user}/filters/{filter}](#get--users--user--filters--filter-)
+    + [Update filter details](#update-filter-details)
+      - [PUT /users/{user}/filters/{filter}](#put--users--user--filters--filter-)
+    + [Delete a filter](#delete-a-filter)
+      - [DELETE /users/{user}/filters/{filter}](#delete--users--user--filters--filter-)
+  * [Autoreplies](#autoreplies)
+    + [Setup Autoreply](#setup-autoreply)
+      - [PUT /users/{user}/autoreply](#put--users--user--autoreply)
+    + [Disable Autoreply](#disable-autoreply)
+      - [DELETE /users/{user}/autoreply](#delete--users--user--autoreply)
+    + [Check Autoreply status](#check-autoreply-status)
+      - [GET /users/{user}/autoreply](#get--users--user--autoreply)
+  * [Quota](#quota)
+    + [Recalculate user quota](#recalculate-user-quota)
+      - [POST /users/{user}/quota/reset](#post--users--user--quota-reset)
+  * [Updates](#updates)
+    + [Stream update events](#stream-update-events)
+      - [GET /users/{user}/updates](#get--users--user--updates)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -136,8 +150,8 @@ For paging lists longer than allowed limit, Wild Duck API returns URLs for `next
   "total": 200,
   "page": 2,
   "results": ["a list of results"],
-  "prev": "/an/url/to/previous/page?arg1=123&arg2=345",
-  "next": "/an/url/to/next/page?arg1=123&arg2=345"
+  "previousCursor": "abcdef12344",
+  "nextCursor": "abcdef12377"
 }
 ```
 
@@ -170,8 +184,8 @@ Response for a successful operation:
   "query": "testuser01",
   "total": 1,
   "page": 1,
-  "prev": false,
-  "next": false,
+  "previousCursor": false,
+  "nextCursor": false,
   "results": [
     {
       "id": "5970860fcdb513ce633407a1",
@@ -246,6 +260,7 @@ Creates a new user, returns the ID upon success.
 - **username** (required) is the username of the user. This is not an email address but authentication username, use only letters and numbers
 - **password** (required) is the password for the user
 - **address** is the main email address for the user. If address is not set then a new one is generated based on the username and current domain name
+- **emptyAddress** if true, then do not set up an address for the user
 - **name** is the name for the user
 - **forward** is an email address to where all messages are forwarded to
 - **targetUrl** is an URL to where all messages are uploaded to
@@ -280,7 +295,7 @@ After you have created an user you can use these credentials to log in to the IM
 
 ### Update user details
 
-####/users/{user}
+#### PUT /users/{user}
 
 Updates the properties of an user. Only specify these fields that you want to be updated.
 
@@ -319,6 +334,60 @@ Response for a successful operation:
 }
 ```
 
+### Log out user from all IMAP sessions
+
+#### PUT /users/{user}/logout
+
+Forces closing all active IMAP session of an user
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **reason** is an optional message to be sent to the user with logout notification
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/59467f27535f8f0f067ba8e6/logout" -H 'content-type: application/json' -d '{
+  "reason": "Account was deleted"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Reset user password
+
+#### POST /users/{user}/password/reset
+
+Generates a new temporary password and resets 2FA if set. Once user password is reset, then authentication results
+will include `requirePasswordChange: true` parameter. This means that the user should not be able to perform regular
+actions before the password has been changed.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Example**
+
+```
+curl -XPOST "http://localhost:8080/users/59467f27535f8f0f067ba8e6/password/reset" -H 'content-type: application/json' -d '{}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success":true,
+  "password": "somesecretvalue"
+}
+```
+
 ## Authentication
 
 ### Authenticate an user
@@ -341,7 +410,8 @@ Authenticates an user
 - **id** is the id of the authenticated user
 - **username** is the user name of the logged in user (useful if you logged in used)
 - **scope** is the scope this authentication is valid for
-- **require2fa** if `true` the the user should also [provide a 2FA token](#verify-2fa) before the user is allowed to proceed
+- **require2fa** if `true` then the user should also [provide a 2FA token](#verify-2fa) before the user is allowed to proceed
+- **requirePasswordChange** if `true` then the user should be forced to change their password
 
 **Example**
 
@@ -362,7 +432,8 @@ Response for a successful operation:
   "id": "5971da1754cfdc7f0983b2ec",
   "username": "testuser",
   "scope": "pop3",
-  "require2fa": false
+  "require2fa": false,
+  "requirePasswordChange": false
 }
 ```
 
@@ -376,6 +447,7 @@ Returns data about authentication related events. This includes also password ch
 
 - **user** (required) is the ID of the user
 - **limit** is an optional number to limit listing length, defaults to 20
+- **action** is an optional filter to list only specific actions, for example "create asp" to list only entries for creating new application specific passwords
 
 **Example**
 
@@ -390,8 +462,8 @@ Response for a successful operation:
   "success": true,
   "total": 1,
   "page": 1,
-  "prev": false,
-  "next": "/users/5971da1754cfdc7f0983b2ec/authlog?next=eyIkb2lkIjoiNTk3NWY2YTkzNGY3NDNjODk3NWFjOTk0In0&limit=20&page=2",
+  "previousCursor": false,
+  "nextCursor": "sadasdsdfdfdfg",
   "results": [
     {
       "id": "59762d2f9c035be17bbb1fdf",
@@ -414,10 +486,11 @@ Wild Duck supports TOTP based 2FA. If 2FA is enabled then users are requested to
 2FA checks do not happen magically, your application must be 2FA aware:
 
 1. Authenticate user with the [/authenticate](#authenticate-an-user) call
-2. If authentication ends with `require2fa:false` then do nothing, otherwise continue with Step 3.
-3. Request TOTP token from the user before allowing to perform other actions
-4. Check the token with [/user/{user}/2fa?token=123456](#check-2fa)
-5. If token verification succeeds then user is authenticated
+2. If authentication result includes `requirePasswordChange:true` then force user to change their password
+3. If authentication result includes `require2fa:false` then do nothing, the user is now authenticated. Otherwise continue with Step 4.
+4. Request TOTP token from the user before allowing to perform other actions
+5. Check the token with [/user/{user}/2fa?token=123456](#check-2fa)
+6. If token verification succeeds then user is authenticated
 
 ### Setup 2FA
 
@@ -429,6 +502,7 @@ This call prepares the user to support 2FA tokens. If 2FA is already enabled the
 
 - **user** (required) is the ID of the user
 - **issuer** is the name to be shown in the Authenticator App
+- **fresh** is a boolean. If true then generates a new seed even if an old one already exists
 - **ip** is the IP address the request was made from
 
 **Response fields**
@@ -602,7 +676,7 @@ Creates a new Application Specific Password for an existing user, returns the ID
 
 - **user** (required) is the ID of the user
 - **description** (required) is the name or description for the new Application Specific Password
-- **scopes** is an array of scopes this password is valid for. Valid scopes are "imap", "pop3", "smtp" or "*" for all ASP supported scopes
+- **scopes** is an array (or a comma separated string) of scopes this password is valid for. Valid scopes are "imap", "pop3", "smtp". Special scope "*" (also the default) is valid for all ASP supported scopes (this does not include "master")
 - **generateMobileconfig** is a boolean. If true, then the result includes a base64 formatted profile file to autoconfigure OSX and iOS mail clients
 - **ip** is the IP address the request was made from
 
@@ -626,18 +700,18 @@ Response for a successful operation:
 }
 ```
 
-Or with the profile file
+Or with the profile file:
 
 ```
 curl -XPOST "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/asps" -H 'content-type: application/json' -d '{
     "description": "Mac OSX Mail Client",
-    "scopes": ["imap"],
+    "scopes": ["imap", "smtp"],
     "generateMobileconfig": true
     "ip": "192.168.10.10"
 }'
 ```
 
-and the result:
+and the result with the profile file:
 
 ```json
 {
@@ -648,7 +722,16 @@ and the result:
 }
 ```
 
-Resulting password should be shown to the client. This password is shown only once so if the user forgets it then the APS should be deleted and replaced with a new one. Mobileconfig file should be sent to the client with Content-Type value of `application/x-apple-aspen-config`.
+Resulting password should be shown to the client. This password is shown only once so if the user forgets it then the APS should be deleted and replaced with a new one. Application Specific Password can include spaces, so using "slrf waav yzma tgxf" is the same as "slrfwaavyzmatgxf".
+
+Profile file should be sent to the client with Content-Type value of `application/x-apple-aspen-config`.
+
+```javascript
+res.set('Content-Description', 'Mail App Configuration Profile');
+res.set('Content-Type', 'application/x-apple-aspen-config');
+res.set('Content-Disposition', 'attachment; filename="profile.mobileconfig"');
+res.send(Buffer.from(asp.mobileconfig, 'base64'));
+```
 
 ### Delete an Application Specific Password
 
@@ -705,8 +788,8 @@ Response for a successful operation:
   "query": "testuser01",
   "total": 1,
   "page": 1,
-  "prev": false,
-  "next": false,
+  "previousCursor": false,
+  "nextCursor": false,
   "results": [
     {
       "id": "5970860fcdb513ce633407a8",
@@ -1120,8 +1203,8 @@ Response for a successful operation:
   "success": true,
   "total": 1,
   "page": 1,
-  "prev": false,
-  "next": false,
+  "previousCursor": false,
+  "nextCursor": false,
   "specialUse": null,
   "results": [
     {
@@ -1171,8 +1254,8 @@ Response for a successful operation:
   "query": "myname",
   "total": 1,
   "page": 1,
-  "prev": false,
-  "next": false,
+  "previousCursor": false,
+  "nextCursor": false,
   "results": [
     {
       "id": 444,
@@ -1562,6 +1645,107 @@ Response for a successful operation:
 ```json
 {
   "success": true
+}
+```
+
+## Autoreplies
+
+Wild Duck supports setting up autoreply messages that are sent to senders by LMTP process.
+
+### Setup Autoreply
+
+#### PUT /users/{user}/autoreply
+
+This call prepares the user to support 2FA tokens. If 2FA is already enabled then this call fails.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+- **status** is a boolean that indicates if autoreply messages should be sent (true) or not (false)
+- **subject** is the subject line of autoreply message
+- **message** is text body of the autoreply message
+
+**Response fields**
+
+- **success** should be `true`
+
+**Example**
+
+```
+curl -XPUT "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/autoreply" -H 'content-type: application/json' -d '{
+  "status": true,
+  "subject": "Out of office",
+  "message": "I'm out of office this week"
+}'
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Disable Autoreply
+
+#### DELETE /users/{user}/autoreply
+
+You can disable autoreplies either by updating it with status:false or deleting it.
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Response fields**
+
+- **success** should be `true`
+
+**Example**
+
+```
+curl -XDELETE "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/autoreply"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true
+}
+```
+
+### Check Autoreply status
+
+#### GET /users/{user}/autoreply
+
+Return current autoreply status
+
+**Parameters**
+
+- **user** (required) is the ID of the user
+
+**Response fields**
+
+- **success** should be `true`
+- **status** is a boolean that indicates if autoreply messages should be sent (true) or not (false)
+- **subject** is the subject line of autoreply message
+- **message** is text body of the autoreply message
+
+**Example**
+
+```
+curl "http://localhost:8080/users/5971da1754cfdc7f0983b2ec/autoreply"
+```
+
+Response for a successful operation:
+
+```json
+{
+  "success": true,
+  "status": true,
+  "subject": "Out of office",
+  "message": "I'm out of office this week"
 }
 ```
 

@@ -1,3 +1,6 @@
+# NB! IRC code was removed from WildDuck
+
+
 > Component status: **EXPERIMENTAL**. Do not use
 
 WildDuck has an IRC server component built in that allows for the server users to connect using IRC. Unauthenticated access is not allowed, all users need to authenticate with their account or application-specific password.
@@ -5,6 +8,8 @@ WildDuck has an IRC server component built in that allows for the server users t
 Wild Duck IRC is not a typical IRC server. It does not connect to the IRC network and only allows team access making it mostly useful as an internal group chat server.
 
 ### Features
+
+
 
 The following features are already implemented
 

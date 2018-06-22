@@ -1,8 +1,9 @@
 Welcome to the wildduck wiki!
 
-This Wiki is mostly for notes that should not be included in main README
+This Wiki is mostly for supplementary notes that could not be crunched into the main README file.
 
-* **[API Docs](https://github.com/wildduck-email/wildduck/wiki/API-Docs)** - Wild Duck allows data manipulation through a HTTP API
+* How to update wildduck from git
+* **[Old API Docs](https://github.com/wildduck-email/wildduck/wiki/API-Docs)** - Wild Duck allows data manipulation through a HTTP API
 
 ### Case Study
 

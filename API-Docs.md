@@ -1,5 +1,7 @@
 # HTTP API
 
+**WARNING**: This is the old API documentation, the new one is located [here](https://api.wildduck.email/).
+
 Wild Duck Mail Server is a scalable IMAP / POP3 server that natively exposes internal data through an HTTP API.
 
 This API is not meant to be used by end users but your application.

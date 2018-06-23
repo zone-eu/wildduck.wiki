@@ -59,8 +59,33 @@ but bash itself [does not make a distinction between dot and source](https://sta
 In the below examples, we are taking our commands from [wildduck API](https://api.wildduck.email/).
 Please refer to the official api for the latest version if this guide gets old or out of sync.
 
-# Query user informations
+## List of all users in wildduck
+
+```
+curl -i http://localhost:8080/users
+```
+
+Function snippet to be saved in :~/.wildduck.commands`:
+
+```
+wduck-users() {
+  echo "List of all users"
+  curl -i http://localhost:8080/users
+}
+```
+
+## Query user informations
 
 ```
   curl -i http://localhost:8080/users/$USERID
+```
+
+Function snippet to be saved in :~/.wildduck.commands`:
+
+```
+wduck-user() {
+  USERID=$1
+  echo "Querying info about user $1"
+  curl -i http://localhost:8080/users/$USERID
+}
 ```

@@ -37,7 +37,7 @@ If you save it to `~/.bashrc`, then you can call it as any `alias` defined there
 ### Better to source our file in `.bashrc` rather then defining there
 
 It is better to have a separate file for wildduck related commands, and 
-`source` it in `bashrc` file, then polluting too much it.
+`source` it in `bashrc` file, then polluting it too much.
 
 So we create a file named `~/.wildduck.commands`, and `source` it.
 Paste this at the end of `~/.bashrc` file:

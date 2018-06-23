@@ -88,6 +88,13 @@ db3:keys=341,expires=322,avg_ttl=159758700
 db5:keys=14,expires=14,avg_ttl=16665217
 127.0.0.1:6379> select 3
 127.0.0.1:6379> keys "*"
+...
+168) "unseen:5b1efd14c2253c04a787ab8b"
+169) "unseen:5b18469dc4acb0049beafddf"
+170) "unseen:5b184638c4acb0049beafdbd"
+171) "unseen:5b1efd15c2253c04a787abcd"
+172) "total:5b1f8ac986d833049cb8feab"
+...
 127.0.0.1:6379> flushall
 127.0.0.1:6379> exit
 ```

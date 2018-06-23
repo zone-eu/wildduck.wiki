@@ -6,7 +6,7 @@ So we are crafting http queries, and sending it via `curl`.
 
 You can save these commands to `~/.bashrc` file (which is executed if you are comming through ssh, 
 the `~/.profile` file is for interactive login).
-Not as alias (because alias can not have arguments), but you can save them 
+Not as *aliases* (because *alias* can not have arguments), but you can save them 
 as bash *functions*, which behave exactly like *aliases* but can have arguments too.
 
 # Saving functions to `~/.bashrc` file

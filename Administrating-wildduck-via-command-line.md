@@ -56,7 +56,7 @@ but bash itself [does not make a distinction between dot and source](https://sta
 
 # REST api
 
-In the below examples, we are taking or commands from [wildduck API](https://api.wildduck.email/).
+In the below examples, we are taking our commands from [wildduck API](https://api.wildduck.email/).
 Please refer to the official api for the latest version if this guide gets old or out of sync.
 
 # Query user informations

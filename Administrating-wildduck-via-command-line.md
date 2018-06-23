@@ -54,7 +54,7 @@ Please note `. file` is the same as `source file`. But dot itself is
 POSIX compatible, while `source` is bash builtin (and some other shells too), 
 but bash itself [does not make a distinction between dot and source](https://stackoverflow.com/a/20094373).
 
-# REST api
+# List of commands
 
 In the below examples, we are taking our commands from [wildduck API](https://api.wildduck.email/).
 Please refer to the official api for the latest version if this guide gets old or out of sync.

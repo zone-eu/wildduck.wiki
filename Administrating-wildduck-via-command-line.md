@@ -85,7 +85,7 @@ Function snippet to be saved in :~/.wildduck.commands`:
 ```
 wduck-user() {
   USERID=$1
-  echo "Querying info about user $1"
+  echo "Querying info about user $USERID"
   curl -i http://localhost:8080/users/$USERID
 }
 ```

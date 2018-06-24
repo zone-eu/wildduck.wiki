@@ -22,7 +22,36 @@ After installation `.git` directory is separated from the programs' folder:
 Precaution must be taken when updating git (`git pull`), as we need both specify the 
 *working director* and also the *git directory* too.
 
-## Updating zone-mta
+## Updating zone-mta-template
+
+### Check the status
+```
+$ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta/" status
+HEAD detached at f5f6a80
+```
+
+In case of this error message:
+```
+$ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta/" log origin/master
+fatal: ambiguous argument 'origin/master': unknown revision or path not in the working tree.
+```
+
+You need to add the following line to `/var/opt/zone-mta.git/config`:
+```
+	fetch = +refs/heads/*:refs/remotes/origin/*
+```
+
+See [this](https://stackoverflow.com/a/10001746) answer.
+So the whole `config` file looks like this:
+```
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = true
+[remote "origin"]
+	fetch = +refs/heads/*:refs/remotes/origin/*
+	url = git://github.com/zone-eu/zone-mta-template.git
+```
 
 ```
 (root) $ sudo su deploy

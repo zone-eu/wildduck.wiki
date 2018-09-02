@@ -22,7 +22,7 @@ After installation `.git` directory is separated from the programs' folder:
 Precaution must be taken when updating git (`git pull`), as we need both specify the 
 *working director* and also the *git directory* too.
 
-## Updating zone-mta-template
+## 1. Updating zone-mta-template
 
 ### Check the status
 ```
@@ -57,22 +57,41 @@ So the whole `config` file looks like this:
 (root) $ sudo su deploy
 (deploy) $ cd /var/opt/zone-mta.git
 (deploy) $ git fetch origin # git fetch origin is needed before specific commit
-(deploy) $ git fetch origin f5f6a80ef6571c24afbb013eb18d74ec6e81ea1e
+(deploy) $ git fetch origin e8c379cbef99e10f538e7bd139bd5614996188e7
 (deploy) $ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta" checkout -- package.json
-(deploy) $ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta" checkout f5f6a80ef6571c24afbb013eb18d74ec6e81ea1e
+(deploy) $ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta" checkout e8c379cbef99e10f538e7bd139bd5614996188e7
 (deploy) $ cd /opt/zone-mta/
 (deploy) $ npm install --production 
 (deploy) $ exit
 (root) $ systemctl restart zone-mta
 ```
 
-## Check the status of zone-mta-wildduck
+## 2. Updating zone-mta-wildduck
+
+### Check the status 
 
 ```
 git --git-dir=/var/opt/zonemta-wildduck.git --work-tree="/opt/zone-mta/plugins/wildduck/" status
 ```
 
-Update **wildduck**:
+```
+(root) $ sudo su deploy
+(deploy) $ cd /var/opt/zonemta-wildduck.git
+(deploy) $ git fetch origin # git fetch origin is needed before specific commit
+(deploy) $ git fetch origin 51edcc38132ec18ad373118d1503c96b2c4a1326
+(deploy) $ git --git-dir=/var/opt/zonemta-wildduck.git --work-tree="/opt/zone-mta/plugins/wildduck/" checkout 51edcc38132ec18ad373118d1503c96b2c4a1326
+(deploy) $ cd /opt/zone-mta/plugins/wildduck
+(deploy) $ npm install --production 
+(deploy) $ exit
+(root) $ systemctl restart zone-mta
+```
+
+
+## 3. Update **wildduck**:
+
+### Precheck (not needed when updating)
+
+Enable email notification when new user account is created.
 ```
 (deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck diff -- emails/00*json
 diff --git a/emails/00-example.json b/emails/00-example.json
@@ -85,24 +104,36 @@ index 2e2f326..b056776 100644
 +    "disabled": false,
  
      "flag": true,
- 
-(deploy) $ git fetch origin 538da537ca3cef0bbd714da70085cfd4cc734b49
-(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck checkout 538da537ca3cef0bbd714da70085cfd4cc734b49
-fatal: reference is not a tree: 538da537ca3cef0bbd714da70085cfd4cc734b49
-(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck pull
-(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck checkout 538da537ca3cef0bbd714da70085cfd4cc734b49
+```
+(need to doublecheck if `disabled:true` is the right settings)
+
+### Check the status
+
+(root) $ sudo su deploy 
+(deploy) $ cd /var/opt/wildduck.git
+(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck fetch origin
+(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck fetch origin 6c12beb8edeb9b6be293e4aa717314a0129e1469
+(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck checkout 6c12beb8edeb9b6be293e4aa717314a0129e1469
 (deploy) $ cd /opt/wildduck
 (deploy) $ npm install --production 
 (deploy) $ exit 
 (userr)  $ systemctl restart wildduck
 ```
 
-Update **haraka-plugin-wildduck**:
+*Remark*: First `git fetch origin` is needed, then `git fetch origin [HASH]`, otherwise this error happens:
 ```
-(deploy) $ cd haraka-plugin-wildduck.git/
-(deploy) $ git --git-dir=/var/opt/haraka-plugin-wildduck.git --work-tree=/opt/haraka/plugins/wildduck checkout 174b29552188295c7eebb422af7837b20a6e61e6
-(deploy) $ git --git-dir=/var/opt/haraka-plugin-wildduck.git --work-tree=/opt/haraka/plugins/wildduck checkout package.json
-(deploy) $ git --git-dir=/var/opt/haraka-plugin-wildduck.git --work-tree=/opt/haraka/plugins/wildduck checkout 174b29552188295c7eebb422af7837b20a6e61e6
+(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck checkout 538da537ca3cef0bbd714da70085cfd4cc734b49
+fatal: reference is not a tree: 538da537ca3cef0bbd714da70085cfd4cc734b49
+```
+
+
+## 4. Update **haraka-plugin-wildduck**:
+
+```
+(root) $ sudo su deploy
+(deploy) $ cd /var/opt/haraka-plugin-wildduck.git/
+(deploy) $ git --git-dir=/var/opt/haraka-plugin-wildduck.git --work-tree=/opt/haraka/plugins/wildduck fetch origin
+(deploy) $ git --git-dir=/var/opt/haraka-plugin-wildduck.git --work-tree=/opt/haraka/plugins/wildduck checkout 14db1ceed857f8616094cfd2f52b6b58bf413173
 (deploy) $ cd /opt/haraka/plugins/wildduck/
 (deploy) $ npm install --unsafe-perm --production --progress=false
 (deploy) $ exit

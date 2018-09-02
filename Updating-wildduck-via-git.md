@@ -109,6 +109,7 @@ index 2e2f326..b056776 100644
 
 ### Check the status
 
+```
 (root) $ sudo su deploy 
 (deploy) $ cd /var/opt/wildduck.git
 (deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck fetch origin

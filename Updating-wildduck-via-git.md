@@ -113,8 +113,8 @@ index 2e2f326..b056776 100644
 (root) $ sudo su deploy 
 (deploy) $ cd /var/opt/wildduck.git
 (deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck fetch origin
-(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck fetch origin 6c12beb8edeb9b6be293e4aa717314a0129e1469
-(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck checkout 6c12beb8edeb9b6be293e4aa717314a0129e1469
+(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck fetch origin ddb5a37823f3fd71ced5ac927106e74247ae4ad3
+(deploy) $ git --git-dir=/var/opt/wildduck.git --work-tree=/opt/wildduck checkout ddb5a37823f3fd71ced5ac927106e74247ae4ad3
 (deploy) $ cd /opt/wildduck
 (deploy) $ npm install --production 
 (deploy) $ exit 

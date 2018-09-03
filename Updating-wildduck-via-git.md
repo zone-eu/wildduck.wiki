@@ -22,9 +22,9 @@ After installation `.git` directory is separated from the programs' folder:
 Precaution must be taken when updating git (`git pull`), as we need both specify the 
 *working director* and also the *git directory* too.
 
-## 1. Updating zone-mta-template
+## `1.` Updating zone-mta-template
 
-### Check the status
+## Check the status
 ```
 $ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta/" status
 HEAD detached at f5f6a80
@@ -66,7 +66,7 @@ So the whole `config` file looks like this:
 (root) $ systemctl restart zone-mta
 ```
 
-## 2. Updating zone-mta-wildduck
+## `2.` Updating zone-mta-wildduck
 
 ### Check the status 
 
@@ -87,7 +87,7 @@ git --git-dir=/var/opt/zonemta-wildduck.git --work-tree="/opt/zone-mta/plugins/w
 ```
 
 
-## 3. Update **wildduck**:
+## `3.` Update **wildduck**:
 
 ### Precheck (not needed when updating)
 
@@ -128,7 +128,7 @@ fatal: reference is not a tree: 538da537ca3cef0bbd714da70085cfd4cc734b49
 ```
 
 
-## 4. Update **haraka-plugin-wildduck**:
+## `4.` Update **haraka-plugin-wildduck**:
 
 ```
 (root) $ sudo su deploy

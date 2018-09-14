@@ -57,9 +57,9 @@ So the whole `config` file looks like this:
 (root) $ sudo su deploy
 (deploy) $ cd /var/opt/zone-mta.git
 (deploy) $ git fetch origin # git fetch origin is needed before specific commit
-(deploy) $ git fetch origin b79f57036f21b1a3f06143c72c1c925360a57f3b
+(deploy) $ git fetch origin a84467fc4e576e0939f18270997f598d9e2830f7
 (deploy) $ # git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta" checkout -- package.json
-(deploy) $ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta" checkout b79f57036f21b1a3f06143c72c1c925360a57f3b
+(deploy) $ git --git-dir=/var/opt/zone-mta.git --work-tree="/opt/zone-mta" checkout a84467fc4e576e0939f18270997f598d9e2830f7
 (deploy) $ cd /opt/zone-mta/
 (deploy) $ npm install --production 
 (deploy) $ exit

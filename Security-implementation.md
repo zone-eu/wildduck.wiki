@@ -1,6 +1,6 @@
 ## Passwords
 
-User password is hashed with bcrypt, using 12 rounds. Password hash is stored in the user entry in the users database.
+User password is hashed with pbkdf2 or bcrypt (pbkdf2 is preferred as it can be used through built-in crypto API while bcrypt requires slower js-only implementation). Password hash is stored in the user entry in the users database.
 
 ## 2FA
 
@@ -26,4 +26,4 @@ Wild Duck is able to encrypt all added messages with users public PGP key, this 
 
 ## Auditing
 
-All authentication related events (this also includes modifications in authentication information) are logged and logs are kept for 30 days. Authentication event includes action (eg. "authentication"), result (eg. "success"), IP address and a few other values.
+Authentication related events (this also includes modifications in authentication information) are logged and logs are kept for 30 days. Authentication event includes action (eg. "authentication"), result (eg. "success"), IP address and a few other values.

@@ -3,6 +3,7 @@ Welcome to the wildduck wiki!
 This Wiki is mostly for supplementary notes that could not be crunched into the main README file.
 
 * How to [update wildduck from git](Updating-wildduck-via-git)
+* [Migration guide](migration-guide)
 * [Administrating wildduck via commandline](Administrating-wildduck-via-command-line)
 * **[Old API Docs](https://github.com/wildduck-email/wildduck/wiki/API-Docs)** - Wild Duck allows data manipulation through a HTTP API
 

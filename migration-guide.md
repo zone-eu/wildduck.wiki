@@ -113,7 +113,7 @@ $ npm install --production
 Next edit config/default.toml and set correct MongoDB and Redis settings. There are other tunable properties as well but these could be left as is.
 
 ```
-$ nano config/defualt.toml
+$ nano config/default.toml
 ```
 
 Once everything is set up you can start the importer

@@ -125,3 +125,20 @@ Use it like:
 wduck-message-delete /users/5b1xxx8dc5/mailboxes/5b1xxxdc6/messages/10837
 ```
 where xxx are real chars.
+
+Or in a shell script:
+```
+#! /bin/bash
+
+source ~/.wildduck.commands
+
+declare -a arr=(
+"/users/5b1xxxc5/mailboxes/5b1xxxc6/messages/14343"
+"/users/5b3xxx54/mailboxes/5b3xxx55/messages/10837"
+)
+for i in "${arr[@]}"
+do
+  wduck-message-delete $i
+done
+
+```

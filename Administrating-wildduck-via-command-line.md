@@ -120,4 +120,8 @@ wduck-message-delete() {
   curl -i http://localhost:8080$URL
 }
 ```
-
+Use it like:
+```
+wduck-message-delete /users/5b1xxx8dc5/mailboxes/5b1xxxdc6/messages/10837
+```
+where xxx are real chars.

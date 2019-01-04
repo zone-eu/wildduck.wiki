@@ -89,3 +89,35 @@ wduck-user() {
   curl -i http://localhost:8080/users/$USERID
 }
 ```
+
+## Searching messages in the whole database (chinese char)
+
+Some mongodb foo:
+```
+mongo
+> use wildduck
+> db.
+messages.
+find({'headers.value': /[姚轉]/ }).
+toArray().
+map(doc => '/users/' + doc.user.str + '/mailboxes/' + doc.mailbox.str + '/messages/' + doc.uid )
+
+Example output:
+[
+  "/users/5b1xxx8dc5/mailboxes/5b1xxxdc6/messages/14343",
+  "/users/5b1xxx8dc5/mailboxes/5b1xxxdc6/messages/10837",
+]
+```
+
+Where `doc.user` is the owner of the mailbox, `doc.mailbox` is the mailbox where the message located (inbox, sent, draft, etc), and `doc.uid` is a number, what wildduck uses for message id. It is independent from mongodb builtin `doc._id`.
+
+Function snippet to be saved in :~/.wildduck.commands`:
+
+```
+wduck-message-delete() {
+  URL=$1
+  echo "Delete(format: /users/USERID/mailboxes/MAILBOXID/messages/UID) message: $URL"
+  curl -i http://localhost:8080$URL
+}
+```
+

@@ -1,4 +1,4 @@
-# NB! IRC code was removed from WildDuck
+#### NB! This does not work. IRC code was removed from WildDuck
 
 
 > Component status: **EXPERIMENTAL**. Do not use

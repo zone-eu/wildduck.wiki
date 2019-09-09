@@ -6,6 +6,7 @@ This Wiki is mostly for supplementary notes that could not be crunched into the 
 * [Migration guide](migration-guide)
 * [Administrating wildduck via commandline](Administrating-wildduck-via-command-line)
 * **[Old API Docs](https://github.com/wildduck-email/wildduck/wiki/API-Docs)** - Wild Duck allows data manipulation through a HTTP API
+* [Error codes](error-codes)
 
 ### Case Study
 

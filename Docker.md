@@ -32,7 +32,7 @@ This is likely to fail due to `mongodb` and `redis` not present in `localhost` i
     docker run --env CMD_ARGS="\
     --dbs.mongo=mongodb://mongo:27017/ \
     --dbs.redis=redis://redis:6379/3 \
-    --smtp.setup.hostname=$FQN \
+    --smtp.setup.hostname=$FQDN \
     --log.gelf.hostname=$FQDN \
     --imap.setup.hostname=$FQDN \
     --emailDomain=$MAIL_DOMAIN" \

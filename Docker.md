@@ -31,11 +31,11 @@ This is likely to fail due to `mongodb` and `redis` not present in `localhost` i
     MAIL_DOMAIN='mail.example.com'
     docker run --env CMD_ARGS="\
     --dbs.mongo=mongodb://mongo:27017/ \
-    --dbs.redis=redis://redis:6379/3" \
+    --dbs.redis=redis://redis:6379/3 \
     --smtp.setup.hostname=$FQN \
     --log.gelf.hostname=$FQDN \
     --imap.setup.hostname=$FQDN \
-    --emailDomain=$MAIL_DOMAIN
+    --emailDomain=$MAIL_DOMAIN" \
     nodemailer/wildduck 
     ```
     More details available at the [wild-config](https://github.com/nodemailer/wild-config) documentation.

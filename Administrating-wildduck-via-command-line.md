@@ -21,7 +21,7 @@ wduck-get-user() {
 }
 ```
 
-### Crash curse about bash functions:
+### Crash course about bash functions:
 
 You only specify the function as `functionname() { ... }`, no need to specifying the 
 arguments. You can call it either with or without arguments or with multiple arguments:

@@ -2,6 +2,8 @@
 - See docs for [wild-config](https://github.com/nodemailer/wild-config)
 - All filenames end with `.toml`, not shown, for brevity
 
+## Table
+
 | Wildduck Setting | URL | config location(s) |
 | ----------------- | -- | ----- |
 | IMAP, POP3, SMTP | /help | wilduck-webmail/config/default |

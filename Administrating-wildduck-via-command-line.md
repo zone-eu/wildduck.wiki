@@ -1,19 +1,17 @@
 # REST api
 
 
-Well, the whole idea is, we can administrate wilduck via the REST api. 
-So we are crafting http queries, and sending it via `curl`.
+We can administrate wilduck via the REST api. In the examples, we craft http queries and send them via `curl`.
 
 You can save these commands to `~/.bashrc` file (which is executed if you are comming through ssh, 
-the `~/.profile` file is for interactive login).
-Not as *aliases* (because *alias* can not have arguments), but you can save them 
-as bash *functions*, which behave exactly like *aliases* but can have arguments too.
+the `~/.profile` file is for interactive login). Not as *aliases* (because *alias* can not have arguments), but you can save them 
+as bash *functions*, which behave exactly like *aliases* but can have arguments.
 
 # Saving functions to `~/.bashrc` file
 
 Here is an example:
 
-```
+```sh
 wduck-get-user() {
   echo "Geeting info about user with id: $1"
   curl -i http://localhost:8080/users/$1
@@ -23,26 +21,24 @@ wduck-get-user() {
 
 ### Crash course about bash functions:
 
-You only specify the function as `functionname() { ... }`, no need to specifying the 
-arguments. You can call it either with or without arguments or with multiple arguments:
+You specify the function as `functionname() { ... }`, there is no need to specify the 
+arguments. You can call functions with 0 or more arguments:
 
-```
+```sh
 $ functionname
 $ functionname myargument1
-$ functionname myargument1 my2
+$ functionname arg1 arg2
 ```
 
-If you save it to `~/.bashrc`, then you can call it as any `alias` defined there.
+Functions saved in `~/.bashrc` can be called any time, just as with an `alias` defined there.
 
-### Better to source our file in `.bashrc` rather then defining there
+### Source from `~/.bashrc`
 
-It is better to have a separate file for wildduck related commands, and 
-`source` it in `bashrc` file, then polluting it too much.
+It is better to have a separate file for wildduck related commands, and `source` it in `~/.bashrc`.
 
-So we create a file named `~/.wildduck.commands`, and `source` it.
-Paste this at the end of `~/.bashrc` file:
+Create a file named `~/.wildduck.commands`, and `source` it by adding this to the end of `~/.bashrc`:
 
-```
+```sh
 # include .wildduck.commands if it exists
 if [ -f $HOME/.wildduck.commands ]; then
     . $HOME/.wildduck.commands
@@ -50,16 +46,14 @@ if [ -f $HOME/.wildduck.commands ]; then
 fi
 ```
 
-Please note `. file` is the same as `source file`. But dot itself is 
-POSIX compatible, while `source` is bash builtin (and some other shells too), 
-but bash itself [does not make a distinction between dot and source](https://stackoverflow.com/a/20094373).
+Please note `. file` is the same as `source file`, but dot syntax is POSIX compatible, while `source` is a bash builtin (and some other shells too). Bash [makes no distinction between dot and source](https://stackoverflow.com/a/20094373).
 
 # List of commands
 
-In the below examples, we are taking our commands from [wildduck API](https://api.wildduck.email/).
-Please refer to the official api for the latest version if this guide gets old or out of sync.
+The examples below take commands from the [wildduck API](https://api.wildduck.email/).
+Refer to the official api for the latest syntax.
 
-## List of all users in wildduck
+## List all users
 
 ```
 curl -i http://localhost:8080/users
@@ -69,12 +63,12 @@ Function snippet to be saved in :~/.wildduck.commands`:
 
 ```
 wduck-users() {
-  echo "List of all users"
+  echo "List all users"
   curl -i http://localhost:8080/users
 }
 ```
 
-## Query user informations
+## Query user information
 
 ```
   curl -i http://localhost:8080/users/$USERID
@@ -85,7 +79,7 @@ Function snippet to be saved in :~/.wildduck.commands`:
 ```
 wduck-user() {
   USERID=$1
-  echo "Querying info about user $USERID"
+  echo "Querying user $USERID"
   curl -i http://localhost:8080/users/$USERID
 }
 ```
@@ -121,13 +115,14 @@ wduck-message-delete() {
 }
 ```
 Use it like:
-```
+```sh
 wduck-message-delete /users/5b1xxx8dc5/mailboxes/5b1xxxdc6/messages/10837
 ```
 where xxx are real chars.
 
 Or in a shell script:
-```
+
+```sh
 #! /bin/bash
 
 source ~/.wildduck.commands

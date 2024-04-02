@@ -9,7 +9,7 @@
 | IMAP, POP3, SMTP | /help | wilduck-webmail/config/default |
 | user.mobileconfig | /users/{user}/asps | wildduck/config/`[api\|pop3\|imap\|default]`<BR>wildduck/config/default |
 | POP3 server | $HOST:995 | wildduck/config/pop3<BR>wildduck-webmail/config/default |
-| POP3 TLS    | $HOST:995 | wildduck/config/pop3<BR>wildduck/config/default <sup>[1](#1.)</sup><br>wildduck/config/tls (via include) |
+| POP3 TLS    | $HOST:995 | wildduck/config/pop3<BR>wildduck/config/default<br>wildduck/config/tls (via include) |
 | IMAP server | $HOST:993 | wildduck/config/imap<BR>wildduck-webmail/config/default |
 | IMAP TLS    | $HOST:993 | wildduck/config/imap<BR>wildduck/config/default<br>wildduck/config/ (via include)
 | SMTP MSA    | $HOST:587 | wildduck/config/default<BR>zone-mta/config/interfaces/feeder<BR>wildduck-webmail/config/default |
